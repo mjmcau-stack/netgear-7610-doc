@@ -1,5 +1,11 @@
 # Netgear V7610: hardware notes
 
+> **Disclaimer:** these notes are provided as is, with no warranty of any
+> kind, express or implied, and no guarantee that anything in them is
+> accurate, complete or safe to act on. Any use of them, including
+> opening, modifying, flashing or connecting to the hardware described,
+> is entirely at the reader's own risk.
+
 These notes describe the hardware of the Netgear V7610 (model
 V7610-1TLAUS, hardware version 2), a VDSL2/ADSL2+ modem router with Wi-Fi,
 two analogue phone ports and DECT. They hold what has been worked out
