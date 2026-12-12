@@ -21,6 +21,13 @@ red) run from it to a USB-serial adapter on the left. The rear panel is
 along the bottom edge: phone and DSL jacks, USB, the four yellow LAN
 ports, the red WAN port and power. The Wi-Fi antennas are along the top.
 
+<img src="netgear-7610-front-leds.png" width="140" alt="The V7610's front panel: Telstra logo lit blue, then Internet, WAN, Voice, Wi-Fi On/Off, WPS and DECT">
+
+The front panel, running our Linux: the Telstra logo is the power LED, here
+blue. Below it are the Internet, WAN and Voice LEDs, then three buttons,
+Wi-Fi On/Off, WPS and DECT, each with its own LED. All but the logo are off
+here. [bcm63138.md](bcm63138.md#leds) says how to drive them.
+
 ## How to use these notes
 
 **There is no source code here, and ours isn't published.** The notes are
