@@ -21,19 +21,35 @@ red) run from it to a USB-serial adapter on the left. The rear panel is
 along the bottom edge: phone and DSL jacks, USB, the four yellow LAN
 ports, the red WAN port and power. The Wi-Fi antennas are along the top.
 
-This repository has no source code. The code that goes with these notes
-is in the `linux-v7610/` tree of the bring-up repository next to it
-(`../linux-v7610`, paths below are relative to it). Each file says which
-part of that tree implements it.
+## How to use these notes
+
+**There is no source code here, and ours isn't published.** The notes are
+meant to be enough to write it again: registers, start-up order, data
+layouts and procedures that we worked out are written out in full. Where
+something is already public, such as a mainline Linux driver or Broadcom's
+GPL SDK, the notes name the file to read and describe only what differs.
+"Our driver" or "our firmware" in these files means that unpublished code.
+
+Start with [linux.md](linux.md): what to build, what mainline lacks, in
+which order, and the kernel options that matter. Then take one part's
+file at a time.
+
+Three things can break the unit or hang it, so read these first:
+- Write only the `image_update` flash partition; never CFE
+  ([mx30lf1g18ac.md](mx30lf1g18ac.md), [cfe.md](cfe.md)).
+- Don't sweep the Runner's address range, and leave EMAC 0's UniMAC alone
+  ([bcm63138-rdp-registers.md](bcm63138-rdp-registers.md)).
+- Don't touch the BCM43602's MAC registers from the host
+  ([bcm43602.md](bcm43602.md#access-rules-learned-the-hard-way)).
 
 ## Parts
 
 | Part | Role | File | Status |
 |---|---|---|---|
 | Broadcom BCM63137 B0 (BCM63138 family) | SoC: 2 × Cortex-A9, DSL, Runner, switch, USB, PCIe | [bcm63138.md](bcm63138.md) | boots mainline Linux |
-| ↳ Runner data path + Starfighter 2 switch + GPHYs | Ethernet: 4 LAN + 1 WAN, 1 Gb/s | [bcm63138-ethernet.md](bcm63138-ethernet.md) | working (own driver + patched `bcm_sf2`) |
+| ↳ Runner data path + Starfighter 2 switch + GPHYs | Ethernet: 4 LAN + 1 WAN, 1 Gb/s | [bcm63138-ethernet.md](bcm63138-ethernet.md) | working (own driver + changed `bcm_sf2`); register values in [bcm63138-rdp-registers.md](bcm63138-rdp-registers.md) |
 | ↳ USB 2.0/3.0 host | back and side sockets | [bcm63138-usb.md](bcm63138-usb.md) | back socket works, side doesn't |
-| ↳ PCIe Gen2 root complex (2 ports) | the two Wi-Fi radios | [bcm63138-pcie.md](bcm63138-pcie.md) | working (patched `pcie-brcmstb`) |
+| ↳ PCIe Gen2 root complex (2 ports) | the two Wi-Fi radios | [bcm63138-pcie.md](bcm63138-pcie.md) | working (changed `pcie-brcmstb`) |
 | ↳ APM PCM/TDM block | voice audio to the SLIC | [bcm63138-apm-pcm.md](bcm63138-apm-pcm.md) | working (own ALSA driver) |
 | ↳ VDSL2/ADSL2+ PHY | DSL | [bcm63138.md](bcm63138.md#dsl) | not started |
 | Broadcom BCM43602 | 2.4 GHz Wi-Fi, 3×3 802.11ac (PCIe port 1) | [bcm43602.md](bcm43602.md) | brcmfmac works; own firmware + mac80211 driver works |
@@ -44,6 +60,7 @@ part of that tree implements it.
 | DECT base | DECT handsets | [dect.md](dect.md) | not identified |
 | Macronix MX30LF1G18AC | 128 MB SLC NAND | [mx30lf1g18ac.md](mx30lf1g18ac.md) | read and `image_update` write work |
 | DDR3 | 256 MB DDR3-1600 CL11 | [below](#memory) | set up by CFE |
+| Linux | kernel, device tree, user space | [linux.md](linux.md) | 7.3.6 boots from flash |
 | CFE boot loader | Broadcom CFE 1.0.38-116.228 in NAND block 0 | [cfe.md](cfe.md) | used as is, never rewritten |
 
 ## Block diagram
@@ -76,8 +93,8 @@ part of that tree implements it.
 - **RAM:** 256 MB DDR3-1600 CL11 at physical 0 (CFE's boot log:
   "DDR3-1600 CL11 256MB", DDR clock 0x31f = 799 MHz). CFE sets up the
   memory controller; Linux needs nothing.
-- **Reserved by the stock firmware**, and kept by our device tree as
-  `no-map` regions:
+- **Reserved by the stock firmware**, and to be kept as `no-map`
+  regions in the device tree:
 
   | Region | Size | Use |
   |---|---|---|
@@ -270,6 +287,7 @@ regenerate them from your own copy.
 ## Keeping these notes current
 
 Whenever something new is found about a part (a register, a quirk, a
-test result, a firmware file), add it to that part's file in the same
-change as the code, with the date. Keep "what works" tables in step with
-the bring-up repository's README.
+test result, a firmware file), add it to that part's file straight away,
+with the date, in enough detail to be used without any code. Never add
+values read from Broadcom's closed firmware, passphrases, or the unit's
+MAC addresses.

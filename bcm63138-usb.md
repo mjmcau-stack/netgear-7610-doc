@@ -3,8 +3,10 @@
 **Status:** the back socket works (USB 2.0 high speed, verified with a USB
 stick and an RT3070 Wi-Fi dongle). The side socket doesn't. Mainline
 drivers (`phy-brcm-usb`, `ehci-platform`, `ohci-platform`, `xhci-plat`)
-with a BCM63138 variant added to the PHY driver (patches `0003`–`0004`)
-and the USB power domain added to `bcm-pmb` (patch `0005`).
+with a BCM63138 family added to the PHY driver and the USB power domain
+added to `bcm-pmb`. Mainline has neither; everything the additions do is
+below. Register and bit names are the mainline PHY driver's
+(`phy-brcm-usb-init.c`).
 
 ## Layout
 
@@ -25,10 +27,18 @@ Two root ports: **port 1 = back socket** (next to the LAN ports), **port 2
 
 ## What the BCM63138 needs beyond the BCM4908 code
 
+Copy the driver's BCM4908 family and change the following. Two hooks
+matter: the polarity hook (`init_ipp`) runs when the PHY driver probes,
+the EHCI/OHCI hook when those controllers start.
+
+**At probe, in this order:** the common polarity set-up, the over-current
+overrides (below), step 1, step 2. **When EHCI/OHCI start:** the common
+set-up, then step 3.
+
 1. **USB 2.0 PLL LDO start** (the vendor `bcm63138B0_manual_usb_ldo_start()`),
    before the common init:
    - clear `PLL_CTL.PLL_RESETB`; `UTMI_CTL_1` = 0;
-   - `PLL_LDO_CTL` (control `+0x40`) = `CORE_RDY` (bit 2);
+   - `PLL_LDO_CTL` (control `+0x40`, not in mainline) = `CORE_RDY` (bit 2);
    - set `PLL_CTL.PLL_IDDQ_PWRDN`, 10 ms, clear it;
    - set `PLL_LDO_CTL` bits 0 (`AFE_LDO_PWRDWNB`) and 1
      (`AFE_BG_PWRDWNB`), 1 ms;
@@ -39,7 +49,7 @@ Two root ports: **port 1 = back socket** (next to the LAN ports), **port 2
    registers abort, and the xHCI driver reads them before initialising
    its PHY. So the PHY driver takes the xHCI out of reset at probe, as
    the vendor kernel does at boot.
-3. **EHCI/OHCI byte order:** clear `EBRIDGE` bits 3 (EHCI endian swap) and
+3. **EHCI/OHCI byte order:** clear `EBRIDGE` (`+0x0c`) bits 3 (EHCI endian swap) and
    1 (OHCI endian swap) so descriptors are in CPU (little-endian) order.
 4. **Port power polarity is active high on the V7610:** `brcm,ipp = <0>`.
    With the default (1) neither socket gets VBUS. Found by flipping

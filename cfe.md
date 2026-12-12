@@ -18,7 +18,8 @@ must never be overwritten.
 the higher NNN as "latest". NVRAM "Boot image" 0 boots latest, 1 boots
 "previous". Stock has `cferam.002` in `image` (`0x20000`). Our Linux in
 `image_update` (`0x3d80000`) carries `cferam.003`, a byte-identical copy
-of stock's, so it's the default and stock is "previous".
+of stock's, so it's the default and stock is "previous". (Naming it
+`cferam.001` would leave stock as the default.)
 
 | File | Where | md5 |
 |---|---|---|
@@ -37,16 +38,42 @@ Learned by making one it accepts:
   its settings). Fix: an empty directory `boot`, sorting first, takes
   version 0.
 - **Kernel format** (`vmlinux.lz`): CFE's compressed image, a 20-byte
-  header plus LZMA, load and entry address `0xc0008000`, same LZMA
-  properties as stock. CFE prints "Decompression LZMA Image OK!". A 6.6 MB
+  little-endian header, then an LZMA-alone stream:
+
+  | Offset | | Value |
+  |---|---|---|
+  | `0x00` | load address | `0xc0008000` (physical `0x8000`) |
+  | `0x04` | entry point | `0xc0008000` |
+  | `0x08` | length of the LZMA stream | |
+  | `0x0c` | magic | `BRCM` |
+  | `0x10` | | 0 |
+  | `0x14` | LZMA: properties, dictionary, unpacked size (u64), data | `0x6d` (lc 1, lp 2, pb 2), `0x400000` |
+
+  The unpacked size must be the real one, so use the old LZMA SDK tool
+  (`lzma_alone e in out -lc1 -lp2 -pb2 -d22`), not `xz`. The payload is an
+  ARM zImage with the device tree appended. CFE prints "Decompression LZMA Image OK!". A 6.6 MB
   image (stock is 2.1 MB) boots.
+
+**Making the partition image:** a directory with `boot/` (empty),
+`cferam.003` (your own unit's stock `cferam.002`) and `vmlinux.lz`, then
+```bash
+mkfs.jffs2 --little-endian --no-cleanmarkers --eraseblock=0x20000 --pagesize=0x1000 --compression-mode=none --squash --root=DIR --output=image_update.jffs2
+```
+Check before writing it: every node's CRCs (JFFS2 uses CRC-32 with seed 0
+and no final inversion), no compressed inode, `cferam`'s directory entry
+at version 1 or more and its data in the first 128 KB, and both files read
+back equal from the nodes. The partition is `0x3960000` bytes.
 
 ## Booting over the network
 
 At `CFE>`, `r HOST:FILE` loads and runs a file over TFTP. **In this CFE
 `r` only runs ELF files**: its fallback for compressed images calls a
-stub (`0xf1f1e4` in `cferam.002`) that returns -1. An ELF linked at
-`0x04000000` works: "Entry at 0x04000000", "Starting program at
+stub (`0xf1f1e4` in `cferam.002`) that returns -1. From its loader
+(`0xf2ce44`): ELF32, little-endian, ARM; program headers of 32 bytes;
+`PT_LOAD` segments go to `p_vaddr` as they arrive, so data must follow the
+headers in file order; the entry address is masked with `~0xf0000000`. One
+segment holding zImage + device tree, at file offset `0x100`, loaded and
+entered at `0x04000000`, no section headers, works: "Entry at 0x04000000", "Starting program at
 0x04000000", and a zImage inside relocates the kernel to `0x8000` itself.
 Defaults: board `192.168.1.1`, host `192.168.1.100`, run file
 `bcm963xx_fs_kernel` (changed on our unit). "Run from" `f` (flash) /

@@ -2,7 +2,9 @@
 
 **Status:** working. Two Gen2 x1 root ports, both links at 5.0 GT/s, each
 with a Wi-Fi radio. Mainline `pcie-brcmstb` with a `brcm,bcm63138-pcie`
-variant (patches `0006`–`0007`), power from `bcm-pmb` (patch `0005`).
+variant we added (mainline has none): the BCM4908's configuration plus a
+`post_setup` hook that does the three things below. Power comes from
+`bcm-pmb` ([bcm63138.md](bcm63138.md#power-management-bus-pmb-and-bpcms)).
 
 | Port | Registers | Memory window | IRQ (GIC SPI) | Domain | Device |
 |---|---|---|---|---|---|
@@ -23,10 +25,14 @@ windows). Plus, after set-up:
    in RC BAR2, but on the 63138 only BAR1, through the UBUS BAR1 remap,
    reaches DRAM (vendor `pcie-bcm63xx.c`). Move the BAR2 window to BAR1
    (DRAM starts at 0, so no remap), clear BAR2, and set
-   `PCIE_MISC_UBUS_BAR1_CONFIG_REMAP` to `ACCESS_EN` (upper word 0).
+   `PCIE_MISC_UBUS_BAR1_CONFIG_REMAP` to `ACCESS_EN` (upper word 0). In
+   the hook: read both words of `RC_BAR2_CONFIG` (core `+0x4034`,
+   `+0x4038`), write 0 to them, write what they held to `RC_BAR1_CONFIG`
+   (`+0x402c`, `+0x4030`), then 1 to `+0x40ac` and 0 to `+0x40b0`.
    **Symptom without it:** the BCM43602's firmware starts but every DMA
    it makes reads `0xdead`, and the host sees only empty ring entries.
-2. **128-byte bursts only:** `PCIE_MISC_MISC_CTRL.MAX_BURST_SIZE` = 1.
+2. **128-byte bursts only:** `PCIE_MISC_MISC_CTRL.MAX_BURST_SIZE`
+   (core `+0x4008`, bits 21–20) = 1.
 3. **Unmask INTA–D** in the core's CPU L1 interrupt block:
    `PCIE_CPU_INTR1_MASK_CLEAR` (core `+0x940c`) = bits 4–1 (INTx) | bit 5
    (PCIe interrupt). Without this, INTx never reaches the GIC.
@@ -35,7 +41,7 @@ windows). Plus, after set-up:
 
 - **PERST#:** `MISC_PCIE_CTRL` at `0xfffe8180`, one active-low bit per
   port (bit 0 RC 0, bit 1 RC 1), mainline `reset-simple`
-  (`brcm,bcm63138-misc-pcie-reset`, falling back to the BCM4908's).
+  (`brcm,bcm4908-misc-pcie-reset`).
 - **Power:** PMB bus 0, device 15 (RC 0) and 16 (RC 1). Zone 0 on, **wait
   for its power-on state**, 10 ms, `sr_control` = 0, 10 ms
   (`pmc_pcie_power_up()`). Touching the core earlier aborts.
