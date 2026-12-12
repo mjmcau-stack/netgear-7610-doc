@@ -54,6 +54,15 @@ Learned by making one it accepts:
   ARM zImage with the device tree appended. CFE prints "Decompression LZMA Image OK!". A 6.6 MB
   image (stock is 2.1 MB) boots.
 
+**How CFE scans a partition** (read from `cferam.002`'s code): it goes
+through the erase blocks in order. A block whose first 16 bits aren't the
+JFFS2 magic `0x1985` is skipped whole; otherwise it follows the nodes. For
+`vmlinux.lz` it takes the directory entry with the highest version, then
+collects data nodes **by inode number alone**. So don't put a second JFFS2
+into the same partition: its inode numbers could match. Other data is fine
+if each block starts with something else; we keep settings there
+([linux.md](linux.md#saved-settings)), and CFE still boots the image.
+
 **Making the partition image:** a directory with `boot/` (empty),
 `cferam.003` (your own unit's stock `cferam.002`) and `vmlinux.lz`, then
 ```bash

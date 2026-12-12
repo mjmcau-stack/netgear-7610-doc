@@ -76,7 +76,39 @@ Besides the nodes in each part's file:
 - `nand_controller` with `brcm,wp-not-connected`; its chip with
   `brcm,nand-ecc-use-strap` and **no** `nand-on-flash-bbt`; the partitions
   in the [README](README.md#flash-layout-nand-128-mb), all `read-only` but
-  `image_update`.
+  `image_update`, whose last 1 MB we make a partition of its own,
+  `settings` (below).
+
+## Saved settings
+
+The root file system is in RAM, so settings need a place in flash. Ours is
+a partition `settings` at `0x75e0000`, `0x100000` bytes: the end of stock's
+`image_update`, which is then `0x3860000` bytes.
+
+It isn't a file system. Each of the 8 erase blocks holds one copy:
+
+| Offset | Contents |
+|---|---|
+| 0 | `V7610SET SEQ LENGTH MD5` and a newline, zeros to 2048 bytes |
+| 2048 | a tar archive of `/run/settings`, `LENGTH` bytes, padded to a page |
+
+`MD5` covers the text `SEQ LENGTH`, a newline and the archive.
+- **Load:** the copy with a right MD5 and the highest `SEQ`.
+- **Save:** erase the block after that one, write the new copy with `SEQ`
+  + 1, read it back; if that fails, try the next block. The copy before
+  stays until the save after. Use `nandwrite -N`, or it skips a bad block
+  by writing into the next one.
+- **Forget:** save without the item, then erase the other 7 blocks: they
+  still hold it.
+
+Tested with a copy cut off after its header and with resets during
+continuous saving. A real power cut isn't tested.
+
+The 5 GHz access point's name, channel and key are kept there, and `/init`
+starts it at boot. The key is the 256-bit one from `wpa_passphrase`
+(hostapd's `wpa_psk=`), not the passphrase. It isn't encrypted, so whoever
+can read the flash can join the network. `wpa_passphrase` (2.11) won't take
+the passphrase from a pipe, only from a terminal or as an argument.
 
 ## User space we use
 

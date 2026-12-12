@@ -38,9 +38,10 @@ where CFE needs it.
 `flash_erase`, `nandwrite -p` (skips bad blocks) and `nanddump
 --bb=skipbad` from mtd-utils 2.3.1, static. The order we use:
 1. In the device tree make every partition `read-only` except
-   `image_update`.
+   `image_update` (and `settings`).
 2. Check that the partition is named `image_update`, is `mtd2`, at
-   `0x3d80000`, `0x3960000` bytes, with 128 KiB erase blocks, and that the
+   `0x3d80000`, `0x3860000` bytes (our device tree keeps the last 1 MB of
+   stock's partition for [settings](linux.md#saved-settings)), with 128 KiB erase blocks, and that the
    image's md5 is right and it starts with `85 19` (JFFS2).
 3. `flash_erase /dev/mtd2 0 0`, then `nandwrite -p /dev/mtd2 IMAGE`.
 4. `nanddump --bb=skipbad -l SIZE`, cut to the image's size, and compare
