@@ -256,6 +256,16 @@ regenerate them from your own copy.
 - An RT3070 USB Wi-Fi dongle (148f:3070, `rt2800usb`, firmware
   `rt2870.bin` from linux-firmware) in the back USB socket, as a station,
   AP or monitor for testing the BCM43602.
+- A Realtek RTL8851BU USB Wi-Fi 6 dongle (2.4/5 GHz, one stream, 80 MHz),
+  as a station for testing the BCM4366. It plugs in as a driver CD
+  (`0bda:1a2b`, "Realtek DISK"), which Linux's usb-storage ignores on
+  purpose. A SCSI START STOP UNIT with the eject bit (command bytes `1b 00
+  00 00 02 00` in a USB mass-storage command block, to bulk endpoint 5
+  through `/dev/bus/usb`; what `usb_modeswitch -K` does) turns it into
+  `3625:010b`. Needed after every plug-in or reboot. Driver: mainline
+  `rtw89` (`rtw89_core`, `rtw89_usb`, `rtw89_8851b`, `rtw89_8851bu`,
+  built as modules). Firmware: `rtw89/rtw8851b_fw-1.bin` 0.29.41.5 from
+  linux-firmware, md5 `288ab8378f14f517b7a3ce881e27c6da`.
 
 ## Keeping these notes current
 
