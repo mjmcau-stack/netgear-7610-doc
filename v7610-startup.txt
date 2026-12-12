@@ -1,0 +1,1530 @@
+D%G[ERROR ept] boardHalSlicShutdown,3565: (ts: 38s 3þHELO
+4.1604-1.0.38-116.228
+CPU0
+PMCM
+PMCS
+AFEL
+PWRZ
+MEML
+APMT
+PMCD
+L1CD
+MMUI
+CODE
+ZBBS
+MAIN
+DRAM
+NVRAM memcfg 0x327
+MCB chksum 0xf65f52a5
+DDR3-1600 CL11 256MB
+
+MemsysInit lpe2_custom 0p10 20140709
+DDR3
+80712558 80003000 00000070 014028BC
+MCB rev=0x00020201 Ref ID=0x028BC Sub Bld=0x014
+
+ZQ Cal LP PHY
+ p_term=0x06 n_term=0x06 p_drive=0x10 n_drive=0x10
+PLL Ref(Hz)=0x02FAF080 UI STEPS=0x047
+ DDR CLK(MHz)=0x31F WL CLK dly(ps)=0x0C8 bitT(ps)=0x271 VDLsize(fs)=0x2262 CLK_VDL=0x01F
+Changed Byte Lane LDE
+Changed Byte Lane LDE
+Add/Ctl Alignment
+no adjustment
+memsys_init call phy init returns 0x00000000
+MEMC init size 1 clock 6
+
+MemsysInit lpe2_custom 0p10 20140709
+DDR3
+80712558 80003000 000003E0 014028BC
+MCB rev=0x00020201 Ref ID=0x028BC Sub Bld=0x014
+
+SHMOO 28nm 0p9 20140709
+80003000 80002500 00000000 00020000 00000000
+ROSC Auto clk counter start
+ROSC final result:
+nRing Osc Meas check
+rosc 0x00 = 0x0000008E clk_count = 0x00000494 scb_clk = 0x0064 MHz
+rosc 0x01 = 0x000000A2 clk_count = 0x00000494 scb_clk = 0x0064 MHz
+rosc 0x02 = 0x00000099 clk_count = 0x00000494 scb_clk = 0x0064 MHz
+rosc 0x03 = 0x000000D4 clk_count = 0x00000494 scb_clk = 0x0064 MHz
+rosc 0x04 = 0x000000FE clk_count = 0x00000494 scb_clk = 0x0064 MHz
+rosc 0x05 = 0x000000F1 clk_count = 0x00000494 scb_clk = 0x0064 MHz
+rosc 0x06 = 0x00000079 clk_count = 0x00000494 scb_clk = 0x0064 MHz
+rosc 0x07 = 0x00000058 clk_count = 0x00000494 scb_clk = 0x0064 MHz
+rosc 0x08 = 0x000000BB clk_count = 0x00000494 scb_clk = 0x0064 MHz
+rosc 0x09 = 0x0000009A clk_count = 0x00000494 scb_clk = 0x0064 MHz
+rosc 0x0A = 0x0000007F clk_count = 0x00000494 scb_clk = 0x0064 MHz
+rosc 0x0B = 0x0000009A clk_count = 0x00000494 scb_clk = 0x0064 MHz
+
+ROSC Auto clk counter finished
+One UI Steps : 0x52
+
+Shmoo WL
+   0000000000111111111122222222223333333333444444444455555555556666666666777777777788
+   0123456789012345678901234567890123456789012345678901234567890123456789012345678901
+00 S-------------------------------------------------------X+++++++++++++++++++++++++
+01 S--------------------------------------------X++++++++++++++++++++++++++++++++++++
+ 
+
+Using passive Rd Data Delay 
+SET RD DATA DELAY 0x800034B0 = 0x00000006
+SET RD DATA DELAY 0x800036B0 = 0x00000006
+
+Shmoo RD En
+Initial:  WL Cyc=0x0 ODT Delay=0x0 ODT PreLen=0x2
+Post:     WL Cyc=0x0 ODT Delay=0x0 ODT PreLen=0x2
+Initial:  WL Cyc=0x0 ODT Delay=0x0 ODT PreLen=0x2
+Post:     WL Cyc=0x0 ODT Delay=0x0 ODT PreLen=0x2
+B0 RISE UI=1 VDL=03 PICK UI=2 VDL=03
+B1 RISE UI=1 VDL=0F PICK UI=2 VDL=0F
+   0000000000111111111122222222223333333333444444444455555555556666666666777777777788
+   0123456789012345678901234567890123456789012345678901234567890123456789012345678901
+00 --SX++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+01 --S------------X++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+Rd Dat Dly
+6 ++
+5 ++
+4 ++
+3 ++
+2 --
+ 
+Converged RD-DAT-DLY = 2
+ BL0 Final RD-DAT-DLY = 4
+ BL1 Final RD-DAT-DLY = 4
+
+Shmoo RD DQ NP
+DQS :
+B0 VDL=47 ok
+B1 VDL=47 ok
+   0000000000111111111122222222223333333333444444444455555555556666666666777777777788
+   0123456789012345678901234567890123456789012345678901234567890123456789012345678901
+00 --------+++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++--------------
+01 -----------++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++----------
+02 --------++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++------------
+03 ------------+++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++----------
+04 ----+++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++--------------
+05 -----+++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++--------------
+06 --------+++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++-----------
+07 ------------+++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++----------
+08 --------++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++------------
+09 ---------------+++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++--------
+10 --------++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++------------
+11 ------------+++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++----------
+12 ----------++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++----------
+13 ---------------+++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++--------
+14 -----------+++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++------------
+15 ------------+++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++----------
+
+Shmoo RD DQ P
+   0000000000111111111122222222223333333333444444444455555555556666666666777777777788
+   0123456789012345678901234567890123456789012345678901234567890123456789012345678901
+00 -------++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++--------------
+01 ----------++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++----------
+02 ------+++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++------------
+03 ----------++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++----------
+04 ----+++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++--------------
+05 -----+++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++--------------
+06 --------+++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++----------
+07 ----------++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++----------
+08 -------+++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++-----------
+09 --------------+++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++-----
+10 --------+++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++----------
+11 -----------+++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++--------
+12 ----------+++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++---------
+13 --------------+++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++-----
+14 ----------++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++----------
+15 ------------+++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++----------
+
+Shmoo RD DQ N
+   0000000000111111111122222222223333333333444444444455555555556666666666777777777788
+   0123456789012345678901234567890123456789012345678901234567890123456789012345678901
+00 -------++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++--------------
+01 ------------+++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++-----------
+02 --------++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++------------
+03 ------------+++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++----------
+04 ----+++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++--------------
+05 -------++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++--------------
+06 --------+++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++----------
+07 ------------+++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++----------
+08 -------++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++-------------
+09 ---------------+++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++-------
+10 --------++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++------------
+11 ------------++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++---------
+12 ----------++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++----------
+13 ---------------+++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++--------
+14 ----------+++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++------------
+15 -------------+++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++----------
+
+Shmoo WR DQ
+   0000000000111111111122222222223333333333444444444455555555556666666666777777777788
+   0123456789012345678901234567890123456789012345678901234567890123456789012345678901
+00 ---++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++------------------
+01 --------+++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++--------------
+02 ----++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++-----------------
+03 -------+++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++-----------
+04 -+++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++------------------
+05 ---+++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++---------------
+06 ----++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++----------------
+07 -------++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++-------------
+08 --+++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++----------------
+09 -----------++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++----------
+10 ---++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++------------------
+11 ------++++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++-----------
+12 ----+++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++--------------
+13 --------+++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++----------
+14 ---++++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++--------------
+15 -------+++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++-----------
+
+Shmoo WR DM
+WR DM
+   0000000000111111111122222222223333333333444444444455555555556666666666777777777788
+   0123456789012345678901234567890123456789012345678901234567890123456789012345678901
+00 ----+++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++--------------
+01 ---------++++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++++--------
+memsys_init call shmoo returns 0x00000000
+PASS
+FPS0
+BT02
+0001
+BT01
+0492
+NAN3
+RFS1
+NAN5
+
+
+Base: 4.16_04
+CFE version 1.0.38-116.228 for BCM963138 (32bit,SP,LE)
+Build Date: Thu Jan 12 11:05:07 CST 2017 (root@buildserver-wuhan)
+Copyright (C) 2000-2013 Broadcom Corporation.
+
+Boot Strap Register:  0x7d7ffc2f
+Chip ID: BCM63137B0, ARM Cortex A9 Dual Core: 1000MHz
+Total Memory: 268435456 bytes (256MB)
+NAND ECC BCH-4, page size 0x800 bytes, spare size used 64 bytes
+NAND flash device: MXIC MX30LF1G08AA, id 0xc2f1 block 128KB size 131072KB
+pmc_init:PMC using DQM mode
+Board IP address                  : 192.168.1.1:ffffff00  
+Host IP address                   : 192.168.1.100  
+Gateway IP address                :   
+Run from flash/host/tftp (f/h/c)  : f  
+Default host run file name        : vmlinux  
+Default host flash file name      : bcm963xx_fs_kernel  
+Boot delay (0-9 seconds)          : 1  
+Boot image (0=latest, 1=previous) : 0  
+Default host ramdisk file name    :   
+Default ramdisk store address     :   
+Board Id (0-17)                   : V7610  
+Number of MAC Addresses (1-32)    : 11  
+Base MAC Address                  : xx:xx:xx:xx:xx:xx  
+PSI Size (1-128) KBytes           : 48  
+Enable Backup PSI [0|1]           : 0  
+System Log Size (0-256) KBytes    : 0  
+Auxillary File System Size Percent: 0  
+MC memory allocation (MB)         : 4  
+TM memory allocation (MB)         : 20  
+DHD 0 memory allocation (MB)      : 0  
+DHD 1 memory allocation (MB)      : 0  
+DHD 2 memory allocation (MB)      : 0  
+Device Pin                        : "XXXXXXXX"  
+WLan Feature                      : 0x00  
+Voice Board Configuration (0-19)  : SI32260_3050  
+Partition 1 Size (MB)             : 4M  
+Partition 2 Size (MB)             : 0M  
+Partition 3 Size (MB)             : 0M  
+Partition 4 Size (MB) (Data)      : 4MB  
+
+pmc_switch_power_up: Rgmii Tx clock zone1 enable 0 zone2 enable 0. 
+
+ LINK DOWN IMP Port 
+
+ RDP TM memory = 20MB : Max Possible Bufs <6144> of size <2560>; Allocating <5120> bufs; RDP enum <1>
+Creating CPU ring for queue number 0 with 32 packets descriptor=0x00f6b330
+ Done initializing Ring 0 Base=0x42a1ba60K End=0x42a1bc60K calculated entries= 32 RDD Base=0x02a1ba60K descriptor=0x00f6b330
+*** Press any key to stop auto run (1 seconds) ***
+Auto run second count down: 110
+
+ NMRP Client: [Listening]
+
+ Little-Endian
+
+ NMRP Client: [Stop]
+
+Listen count exceeded; boot the image as usual
+Running System...
+udp bind success
+g_secs=05
+No received any packet
+Packet loss:0, noncontinuative packets:0
+Booting from latest image (address 0x00020000, flash offset 0x00020000) ...
+Decompression LZMA Image OK!
+Entry at 0x00008000
+Closing network.
+Starting program at 0x00008000
+Booting Linux on physical CPU 0
+Linux version 3.4.11-rt19 (melon@WH-V7610-SERVER) (gcc version 4.6.2 (Buildroot 2011.11) ) #1 SMP PREEMPT Tue Jul 24 13:31:57 CST 2018
+CPU: ARMv7 Processor [414fc091] revision 1 (ARMv7), cr=10c53c7d
+CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+Machine: BCM963138
+Ignoring unrecognised tag 0x41000603
+bootconsole [earlycon0] enabled
+Memory policy: ECC disabled, Data cache writealloc
+creating a MT_MEMORY_NONCACHED device at physical address of 0x0fe00000 to virtual address at 0xcfe00000 with size of 0x200000 byte for DSL
+creating a MT_MEMORY_NONCACHED device at physical address of 0x0ea00000 to virtual address at 0xcea00000 with size of 0x1400000 byte for RDPA tm
+creating a MT_MEMORY_NONCACHED device at physical address of 0x0e600000 to virtual address at 0xce600000 with size of 0x400000 byte for RDPA mc
+On node 0 totalpages: 58880
+free_area_init_node: node 0, pgdat c054f780, node_mem_map c1000000
+  DMA zone: 32 pages used for memmap
+  DMA zone: 0 pages reserved
+  DMA zone: 4064 pages, LIFO batch:0
+  Normal zone: 480 pages used for memmap
+  Normal zone: 54304 pages, LIFO batch:15
+pmc_init:PMC using DQM mode
+pmc_init:ff6f 34f0351 4b004b
+L310 cache controller enabled
+l2x0: 16 ways, CACHE_ID 0x410000c9, AUX_CTRL 0x6a450000, Cache size: 524288 B
+PERCPU: Embedded 7 pages/cpu @c1204000 s5408 r8192 d15072 u32768
+pcpu-alloc: s5408 r8192 d15072 u32768 alloc=8*4096
+pcpu-alloc: [0] 0 [0] 1 
+Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 58368
+Kernel command line: console=ttyS0,115200 earlyprintk debug
+PID hash table entries: 1024 (order: 0, 4096 bytes)
+Dentry cache hash table entries: 32768 (order: 5, 131072 bytes)
+Inode-cache hash table entries: 16384 (order: 4, 65536 bytes)
+Memory: 230MB = 230MB total
+Memory: 227504k/227504k available, 34640k reserved, 0K highmem
+Virtual kernel memory layout:
+    vector  : 0xffff0000 - 0xffff1000   (   4 kB)
+    fixmap  : 0xfff00000 - 0xfffe0000   ( 896 kB)
+    vmalloc : 0xd0800000 - 0xff000000   ( 744 MB)
+    lowmem  : 0xc0000000 - 0xd0000000   ( 256 MB)
+    modules : 0xbf000000 - 0xc0000000   (  16 MB)
+      .text : 0xc0008000 - 0xc04e0a30   (4963 kB)
+      .init : 0xc04e1000 - 0xc0506520   ( 150 kB)
+      .data : 0xc0508000 - 0xc05502e0   ( 289 kB)
+       .bss : 0xc0550304 - 0xc058a648   ( 233 kB)
+Preemptible hierarchical RCU implementation.
+	Dump stacks of tasks blocking RCU-preempt GP.
+NR_IRQS:256
+Cortex A9 MPCORE GIC init
+DIST at fc01f000, CPU_IF at fc01e100
+sched_clock: 32 bits at 1kHz, resolution 1000000ns, wraps every 4294967295ms
+console [ttyS0] enabled, bootconsole disabled
+console [ttyS0] enabled, bootconsole disabled
+Calibrating delay loop... 1990.65 BogoMIPS (lpj=995328)
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 512
+--Kernel Config--
+  SMP=1
+  PREEMPT=1
+  DEBUG_SPINLOCK=0
+  DEBUG_MUTEXES=0
+CPU: Testing write buffer coherency: ok
+Broadcom Logger v0.1 Jul 24 2018 13:29:00
+Setting up static identity map for 0x3b2c00 - 0x3b2c34
+CPU1: Booted secondary processor
+CPU1: Unknown IPI message 0x1
+Brought up 2 CPUs
+SMP: Total of 2 processors activated (3981.31 BogoMIPS).
+NET: Registered protocol family 16
+bcm63xx_pcie: setting resistor calibration value to 0x8
+bcm63xx_pcie: applying serdes parameters
+PCIE port 1 link-up
+PCI host bridge to bus 0001:00
+pci_bus 0001:00: root bus resource [mem 0xa0000000-0xafffffff]
+pci 0001:00:00.0: [14e4:6313] type 01 class 0x060400
+pci 0001:00:00.0: PME# supported from D0 D3hot
+PCI: bus0: Fast back to back transfers disabled
+pci 0001:01:00.0: [14e4:aa52] type 00 class 0x028000
+pci 0001:01:00.0: reg 10: [mem 0x00000000-0x00007fff 64bit]
+pci 0001:01:00.0: reg 18: [mem 0x00000000-0x003fffff 64bit]
+pci 0001:01:00.0: supports D1 D2
+PCI: bus1: Fast back to back transfers disabled
+pci 0001:00:00.0: BAR 8: assigned [mem 0xa0000000-0xa05fffff]
+pci 0001:01:00.0: BAR 2: assigned [mem 0xa0000000-0xa03fffff 64bit]
+pci 0001:01:00.0: BAR 0: assigned [mem 0xa0400000-0xa0407fff 64bit]
+pci 0001:00:00.0: PCI bridge to [bus 01-01]
+pci 0001:00:00.0:   bridge window [mem 0xa0000000-0xa05fffff]
+PCI: enabling device 0001:00:00.0 (0140 -> 0143)
+bcm63xx_pcie: setting resistor calibration value to 0x8
+bcm63xx_pcie: applying serdes parameters
+PCIE port 0 link-up
+PCI host bridge to bus 0000:00
+pci_bus 0000:00: root bus resource [mem 0x90000000-0x9fffffff]
+pci 0000:00:00.0: [14e4:6313] type 01 class 0x060400
+pci 0000:00:00.0: PME# supported from D0 D3hot
+PCI: bus0: Fast back to back transfers disabled
+pci 0000:01:00.0: [14e4:4365] type 00 class 0x028000
+pci 0000:01:00.0: reg 10: [mem 0x00000000-0x00007fff 64bit]
+pci 0000:01:00.0: reg 18: [mem 0x00000000-0x003fffff 64bit]
+pci 0000:01:00.0: reg 20: [mem 0x00000000-0x000fffff 64bit pref]
+pci 0000:01:00.0: supports D1 D2
+pci 0000:01:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+PCI: bus1: Fast back to back transfers disabled
+pci 0000:00:00.0: BAR 8: assigned [mem 0x90000000-0x905fffff]
+pci 0000:00:00.0: BAR 9: assigned [mem 0x90600000-0x906fffff 64bit pref]
+pci 0000:01:00.0: BAR 2: assigned [mem 0x90000000-0x903fffff 64bit]
+pci 0000:01:00.0: BAR 4: assigned [mem 0x90600000-0x906fffff 64bit pref]
+pci 0000:01:00.0: BAR 0: assigned [mem 0x90400000-0x90407fff 64bit]
+pci 0000:00:00.0: PCI bridge to [bus 01-01]
+pci 0000:00:00.0:   bridge window [mem 0x90000000-0x905fffff]
+pci 0000:00:00.0:   bridge window [mem 0x90600000-0x906fffff 64bit pref]
+PCI: enabling device 0000:00:00.0 (0140 -> 0143)
+bio: create slab <bio-0> at 0
+SCSI subsystem initialized
+usbcore: registered new interface driver usbfs
+usbcore: registered new interface driver hub
+usbcore: registered new device driver usb
+bcmhs_spi bcmhs_spi.1: master is unqueued, this is deprecated
+skbFreeTask created successfully
+gbpm_do_work scheduled
+BLOG v3.0 Initialized
+BLOG Rule v1.0 Initialized
+Broadcom IQoS v0.1 Jul 24 2018 13:31:50 initialized
+Broadcom GBPM v0.1 Jul 24 2018 13:31:50 initialized
+NET: Registered protocol family 8
+NET: Registered protocol family 20
+Switching to clocksource timer_cs
+NET: Registered protocol family 2
+IP route cache hash table entries: 2048 (order: 1, 8192 bytes)
+TCP established hash table entries: 8192 (order: 4, 65536 bytes)
+TCP bind hash table entries: 8192 (order: 4, 98304 bytes)
+TCP: Hash tables configured (established 8192 bind 8192)
+TCP: reno registered
+UDP hash table entries: 128 (order: 0, 4096 bytes)
+UDP-Lite hash table entries: 128 (order: 0, 4096 bytes)
+NET: Registered protocol family 1
+squashfs: version 4.0 (2009/01/31) Phillip Lougher
+exFAT: Version 1.2.9
+jffs2: version 2.2. (NAND) (SUMMARY)  Â 2001-2006 Red Hat, Inc.
+fuse init (API version 7.18)
+msgmni has been set to 444
+io scheduler noop registered (default)
+brd: module loaded
+loop: module loaded
+Broadcom NAND controller (BrcmNand Controller)
+mtd->oobsize=0, mtd->eccOobSize=0
+NAND_CS_NAND_XOR=00000000
+B4: NandSelect=40000001, nandConfig=25152300, chipSelect=0
+brcmnand_read_id: CS0: dev_id=c2f18095
+After: NandSelect=00000001, nandConfig=25152300
+DevId c2f18095 may not be supported.  Will use config info
+Spare Area Size = 16B/512B
+Block size=00020000, erase shift=17
+NAND Config: Reg=25152300, chipSize=128 MB, blockSize=128K, erase_shift=11
+busWidth=1, pageSize=2048B, page_shift=11, page_mask=000007ff
+timing1 not adjusted: 65644458
+timing2 not adjusted: 80000e56
+ECC level changed to 4
+OOB size changed to 16
+BrcmNAND mfg 0 0 UNSUPPORTED NAND CHIP 128MB on CS0
+
+Found NAND on CS0: ACC=c3040010, cfg=25152300, flashId=c2f18095, tim1=65644458, tim2=80000e56
+BrcmNAND version = 0x80000700 128MB @00000000
+brcmnand_scan: B4 nand_select = 00000001
+brcmnand_scan: After nand_select = 00000001
+handle_acc_control: default CORR ERR threshold  3 bits
+ACC: 16 OOB bytes per 512B ECC step; from ID probe: 16
+page_shift=11, bbt_erase_shift=17, chip_shift=27, phys_erase_shift=17
+Brcm NAND controller version = 7.0 NAND flash size 128MB @18000000
+ECC layout=brcmnand_oob_bch4_2k
+brcmnand_scan:  mtd->oobsize=64
+brcmnand_scan: oobavail=35, eccsize=512, writesize=2048
+brcmnand_scan, eccsize=512, writesize=2048, eccsteps=4, ecclevel=4, eccbytes=7
+-->brcmnand_default_bbt
+brcmnand_default_bbt: bbt_td = bbt_slc_bch4_main_descr
+Bad block table Bbt0 found at page 0000ffc0, version 0x01 for chip on CS0
+Bad block table 1tbB found at page 0000ff80, version 0x01 for chip on CS0
+brcmnand_reset_corr_threshold: default CORR ERR threshold  3 bits for CS0
+Creating 9 MTD partitions on "brcmnand.0":
+0x000000020000-0x000003d80000 : "rootfs"
+0x000003d80000-0x0000076e0000 : "rootfs_update"
+0x000007b00000-0x000007f00000 : "data"
+0x000000000000-0x000000020000 : "nvram"
+0x000000020000-0x000003d80000 : "image"
+0x000003d80000-0x0000076e0000 : "image_update"
+0x000000000000-0x000008000000 : "dummy1"
+0x000000000000-0x000008000000 : "dummy2"
+0x000007700000-0x000007b00000 : "misc1"
+mtdoops: ready 96, 2037935987
+mtdoops: Attached to MTD device 8
+PPP generic driver version 2.4.2
+PPP BSD Compression module registered
+PPP Deflate Compression module registered
+NET: Registered protocol family 24
+usbcore: registered new interface driver asix
+usbcore: registered new interface driver cdc_ether
+usbcore: registered new interface driver rndis_host
+usbcore: registered new interface driver sierra_net
+usbcore: registered new interface driver cdc_ncm
+uhci_hcd: USB Universal Host Controller Interface driver
+usbcore: registered new interface driver cdc_acm
+cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+usbcore: registered new interface driver usbserial
+usbcore: registered new interface driver usbserial_generic
+USB Serial support registered for generic
+usbserial: USB Serial Driver core
+usbcore: registered new interface driver ftdi_sio
+USB Serial support registered for FTDI USB Serial Device
+ftdi_sio: v1.6.0:USB FTDI Serial Converters Driver
+usbcore: registered new interface driver sierra
+USB Serial support registered for Sierra USB modem
+usbcore: registered new interface driver ti_usb_3410_5052
+USB Serial support registered for TI USB 3410 1 port adapter
+USB Serial support registered for TI USB 5052 2 port adapter
+ti_usb_3410_5052: v0.10:TI USB 3410/5052 Serial Driver
+brcmboard: brcm_board_init entry
+SES: Button Interrupt 0x1 is enabled
+SES: LED GPIO 0x11 is enabled
+DYING GASP IRQ Initialized and Enabled
+Serial: BCM63XX driver $Revision: 3.00 $
+ttyS0 at MMIO 0xfffe8600 (irq = 64) is a BCM63XX
+ttyS1 at MMIO 0xfffe8620 (irq = 65) is a BCM63XX
+BPM: tot_mem_size=268435456B (256MB), buf_mem_size <15%> =40265310B (38MB), num of buffers=19972, buf size=2016
+Broadcom BPM Module Char Driver v0.1 Jul 24 2018 13:29:25 Registered<244>
+GACT probability NOT on
+Mirror/redirect action on
+u32 classifier
+    input device check on
+    Actions configured
+TCP: cubic registered
+Initializing XFRM netlink socket
+NET: Registered protocol family 10
+IPv6 over IPv4 tunneling driver
+NET: Registered protocol family 17
+NET: Registered protocol family 15
+Initializing MCPD Module
+Ebtables v2.0 registered
+ebt_time registered
+ebt_ftos registered
+ebt_wmm_mark registered
+8021q: 802.1Q VLAN Support v1.8
+VFS: Mounted root (jffs2 filesystem) readonly on device 31:0.
+Freeing init memory: 148K
+init started: BusyBox v1.17.2 (2018-07-24 13:35:16 CST)
+starting pid 343, tty '': '/bin/sh -l -c "bcm_boot_launcher start"'
+Mounting filesystems...
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00000000: 0x7973 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00000004: 0x676f instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00000008: 0x7373 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x0000000c: 0x7265 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00000010: 0x3a72 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00000014: 0x2e38 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00000018: 0x3a32 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x0000001c: 0x5174 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00000020: 0x725f instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00000024: 0x6e6f instead
+jffs2: Further such events for this erase block will not be printed
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00020000: 0x2e39 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00020004: 0x3a35 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00020008: 0x7472 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x0002000c: 0x7469 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00020010: 0x6e63 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00020014: 0x3a65 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00020018: 0x3a35 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x0002001c: 0x2323 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00020020: 0x2323 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00020024: 0x2023 instead
+jffs2: Further such events for this erase block will not be printed
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00040000: 0x2323 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00040004: 0x2323 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00040008: 0x656e instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x0004000c: 0x6573 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00040010: 0x6e69 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00040014: 0x2078 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00040018: 0x305b instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x0004001c: 0x6820 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00040020: 0x2074 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00040024: 0x656d instead
+jffs2: Further such events for this erase block will not be printed
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00080000: 0x7265 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00080004: 0x2c37 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00080008: 0x3130 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x0008000c: 0x3830 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00080010: 0x3a34 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00080014: 0x720a instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00080018: 0x6476 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x0008001c: 0x3832 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00080020: 0x3a5d instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x00080024: 0x6365 instead
+jffs2: Further such events for this erase block will not be printed
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000a0000: 0x2072 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000a0004: 0x202c instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000a0008: 0x3931 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000a000c: 0x3a31 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000a0010: 0x333a instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000a0014: 0x7973 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000a0018: 0x676f instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000a001c: 0x6e64 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000a0020: 0x6f72 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000a0024: 0x653a instead
+jffs2: Further such events for this erase block will not be printed
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000c0000: 0x2323 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000c0004: 0x656e instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000c0008: 0x6573 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000c000c: 0x6e69 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000c0010: 0x2078 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000c0014: 0x305b instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000c0018: 0x6820 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000c001c: 0x2074 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000c0020: 0x656d instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000c0024: 0x2073 instead
+jffs2: Further such events for this erase block will not be printed
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000e0000: 0x3030 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000e0004: 0x7553 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000e0008: 0x7961 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000e000c: 0x6f4e instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000e0010: 0x626d instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000e0014: 0x3120 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000e0018: 0x3220 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000e001c: 0x2039 instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000e0020: 0x333a instead
+jffs2: jffs2_scan_eraseblock(): Magic bitmask 0x1985 not found at 0x000e0024: 0x3033 instead
+jffs2: Further such events for this erase block will not be printed
+jffs2: Cowardly refusing to erase blocks on filesystem with no valid JFFS2 nodes
+jffs2: empty_blocks 25, bad_blocks 0, c->nr_blocks 32
+mount: mounting /dev/mtdblock8 on /mnt/specific_space failed: Input/output error
+Mouting misc1 partition(/dev/mtdblock8) on /mnt/specific_space ...
+Configuring system...
+Loading drivers and kernel modules... 
+
+wlcsm: module license 'Proprietary' taints kernel.
+Disabling lock debugging due to kernel taint
+Initializing WLCSM Module
+WLCSM Module loaded successfully 
+tm_base_addr 0xcea00000, size 20971520, tm_base_addr_phys 0x0ea00000
+mc_base_addr 0xce600000, size 4194304, mc_base_addr_phys 0x0e600000
+++++Runner gso_desc_pool created successfully
+
+ RDP TM memory = 20MB : Max Possible Bufs <6144> of size <2560>; Allocating <5120> bufs; RDP enum <1>
+brcmchipinfo: brcm_chipinfo_init entry
+bcmxtmrt: Broadcom BCM3137B0 ATM/PTM Network Device v0.9 Jul 24 2018 13:31:38
+
+bcmxtmrt :- gulXtmRdpPadWorkaround = 0, &gulXtmRdpPadWorkaround = bf176a3c 
+
+bcmxtmrt :- gulXtmRdpAlignWorkaround = 0, &gulXtmRdpAlignWorkaround = bf176a40 
+
+bcmxtmrt :- gulXtmRdpHdRoomWorkaround = 1, &gulXtmRdpHdRoomWorkaround = bf176a44 
+Creating CPU ring for queue number 5 with 256 packets descriptor=0xbf11b864
+ Done initializing Ring 5 Base=0xffdf2000 End=0xffdf3000 calculated entries= 256 RDD Base=0x00c06000 descriptor=0xbf11b864
+Creating CPU ring for queue number 6 with 256 packets descriptor=0xbf11b88c
+ Done initializing Ring 6 Base=0xffdf0000 End=0xffdf1000 calculated entries= 256 RDD Base=0x00c0c000 descriptor=0xbf11b88c
+NBUFF v1.0 Initialized
+Initialized fcache state
+Broadcom Packet Flow Cache  Char Driver v2.2 Jul 24 2018 13:29:35 Registered<242>
+Created Proc FS /procfs/fcache
+Broadcom Packet Flow Cache registered with netdev chain
+Broadcom Packet Flow Cache learning via BLOG enabled.
+[FHW]  pktDbgLvl[0xbf194ba4]=0
+[FHW]  fhw_construct: 
+Initialized Fcache HW accelerator layer state
+flwStatsThread created
+Constructed Broadcom Packet Flow Cache v2.2 Jul 24 2018 13:29:35
+bcmxtmcfg: bcmxtmcfg_init entry
+adsl: adsl_init entry
+pmc_switch_power_up: Rgmii Tx clock zone1 enable 0 zone2 enable 0. 
+
+ LINK DOWN IMP Port 
+Runner Port#0 (Internal MUX Port#2) connects to Crossbar Port#0
+Runner Port#0 (Internal MUX Port#2) connects to Crossbar Port#1
+Switch Port#3 (Internal MUX Port#0) connects to Crossbar Port#4
+Unused MUX Internal Port#1 connects to Crossbar External Port#2
+Cross Bar MUX Config : Internal Port 00 maps to External Port 04 <reg_val : 0x00000044>
+Cross Bar MUX Config : Internal Port 01 maps to External Port 02 <reg_val : 0x00000054>
+Cross Bar MUX Config : Internal Port 02 maps to External Port 00 <reg_val : 0x00000014>
+Cross Bar MUX Config : Internal Port 02 maps to External Port 00 <reg_val : 0x00000014>
+Error: GPIO pin for Serdes not defined
+Broadcom BCM63137B0 Ethernet Network Device v0.1 Jul 24 2018 13:31:33
+dgasp: kerSysRegisterDyingGaspHandler: bcmsw registered 
+++++ disabling GSO on logical_port=0 dev=eth0
+eth0: <Int sw port: 0> <Logical : 00> PHY_ID <0x05980006 : 0x06> MAC : xx:xx:xx:xx:xx:xx
+eth1: <Ext sw port: 0> <Logical : 08> PHY_ID <0x0007f008 : 0x08> MAC : xx:xx:xx:xx:xx:xx
+eth2: <Ext sw port: 1> <Logical : 09> PHY_ID <0x0007f009 : 0x09> MAC : xx:xx:xx:xx:xx:xx
+eth3: <Ext sw port: 2> <Logical : 10> PHY_ID <0x0007f00a : 0x0a> MAC : xx:xx:xx:xx:xx:xx
+eth4: <Ext sw port: 3> <Logical : 11> PHY_ID <0x0007f00b : 0x0b> MAC : xx:xx:xx:xx:xx:xx
+Ethernet Auto Power Down and Sleep: Enabled
+Cross bar port 1 of Int switch port 0; Adv capability change : MII=0x01e1, GMII=0x0f00
+Ext switch port 0; Adv capability change : MII=0x01e1, GMII=0x0f00
+Ext switch port 1; Adv capability change : MII=0x01e1, GMII=0x0f00
+Ext switch port 2; Adv capability change : MII=0x01e1, GMII=0x0f00
+Cross bar port 4 of Ext switch port 3; Adv capability change : MII=0x01e1, GMII=0x0f00
+All Port Bit Map: 0x0f01: eth0,eth1,eth2,eth3,eth4
+   Chip WAN Only Ports 0001, Defined WAN Only Ports 0000, WAN Only Port Result: 0x0001:eth0
+   Chip WAN Preffered Ports 0000, Defined WAN Preffered Ports 0000, WAN Preffered Port Result: 0x0000:
+   Chip LAN Only Ports 0f00, Defined LAN Only Ports 0000, LAN Only Port Result: 0x0f00:eth1,eth2,eth3,eth4
+   WAN/LAN Both Capable Ports 0x0000:
+Creating Enet CPU ring for queue number 1 with 512 packets,Descriptor base=ffdec000
+ Creating Enet CPU ring for queue number 0 with 512 packets,Descriptor base=ffde8000
+ Initialized Runner Unicast Layer
+Initialized Runner Multicast Layer
+Broadcom Packet Flow Cache HW acceleration enabled.
+Enabled Runner binding to Flow Cache
+Initialized Runner Protocol Layer (700)
+Broadcom Runner Blog Driver Char Driver v0.1 Jul 24 2018 13:29:36 Registered <252>
+NComm TMS V6.80 Kernel Module loaded.
+Wifi Forwarding Driver is initialized!
+--SMP support
+wl: dsl_tx_pkt_flush_len=338
+wl: norm_wmark_tot=12981, pktc_wmark_tot=12981
+--- Dongle chip:0xaa52 quit wl.ko to be loaded with DHD--- 
+--- Dongle chip:0x4365 quit wl.ko to be loaded with DHD--- 
+dhd_module_init in
+dhd_queue_budget = 256
+dhd_sta_threshold = 2048
+dhd_if_threshold = 65536
+no wifi platform data, skip
+PCI_PROBE:  bus 1, slot 0,vendor 14E4, device AA52(good PCI location)
+dhdpcie_init: can't find adapter info for this chip
+PCI: enabling device 0001:01:00.0 (0140 -> 0142)
+DHD: dongle ram size is set to 983040(orig 983040) at 0x180000
+Creating CPU ring for queue number 7 with 128 packets descriptor=0xbf11b8b4
+ Done initializing Ring 7 Base=0xffdfe000 End=0xffdfe800 calculated entries= 128 RDD Base=0x00c17000 descriptor=0xbf11b8b4
+RDPA returned tx wakeup reg = <0x80299004>, val = <0x10000000>
+RDPA returned rx wakeup reg = <0x8029a004>, val = <0x26000000>
+dhd_attach: wl0: pre-allocated buffer mode is disabled (allocskbsz=0)
+dhd_attach(): thread:dhd_watchdog_thread:1b6 started
+dhd_attach(): thread:dhd0_dpc:1b7 started
+dhd_deferred_work_init: work queue initialized 
+Creating CPU ring for queue number 0 with 1024 packets descriptor=0xbf2dd630
+ Creating CPU ring for queue number 1 with 1024 packets descriptor=0xbf2dd64c
+  wfd_bind: Dev wl%d wfd_idx 0 wl_radio_idx 0 Type fkb configured WFD thread wfd0-thrd minQId/maxQId (8/9), status (0) qmask 0x3
+Instantiating WFD 0 thread
+dhd_bus_download_firmware: firmware path=/etc/wlan/dhd, nvram path=
+dhdpcie_ramsize_adj: Enter
+dhdpcie_download_code_file: download firmware /etc/wlan/dhd/43602a1/rtecdc.bin
+wl:srom/otp not programmed, using main memory mapped srom info(wombo board)
+wl: ID=pci/1/1/0/
+wl: chiprev 1
+wl: loading /etc/wlan/bcm43602_V7610_map.bin
+wl: updating srom from flash...
+wl: reading /etc/wlan/bcmcmn_nvramvars.bin, file size=20
+wl: reading /etc/wlan/bcm43602_nvramvars.bin, file size=20
+Replace or append with internal Mac Address
+dhdpcie_bus_write_vars: Download, Upload and compare of NVRAM succeeded.
+PCIe shared addr (0x001e5cbc) read took 41023 usec before dongle is ready
+DMA RX offset from shared Area 0
+dhdpcie_readshared: Dongle advertizes 2 size indices
+dhdpcie_readshared: Host support DMAing indices: H2D:1 - D2H:1. FW supports it
+H2D DMA WR INDX : array size 288 = 2 * 134
+D2H DMA RD INDX : array size 32 = 2 * 3
+D2H DMA WR INDX : array size 32 = 2 * 3
+H2D DMA RD INDX : array size 288 = 2 * 134
+ring_info_raw: 56 
+fc a3 26 00 8c ac 26 00 98 ad 26 00 a4 ae 26 00 
+aa ae 26 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 86 00 00 00 
+dhdpcie_readshared: max H2D queues 134
+dhd_bus_start: Initializing 134 h2drings
+dhd_runner_profile_init: N+M profile = 3 01:1024 -1:2048 -1:1024 -1:0512 01:0512
+dhd_runner_policy_init: N+M Policy = 0 1 (HW)
+dhd_bus_cmn_writeshared:
+  0000: 00 b0 c1 00 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 00 c2 00 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 e0 c0 00 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 c0 c1 00 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 80 c2 00 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 00 f0 09 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 10 00 08 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 30 c1 00 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 e0 c3 00 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 d0 c3 00 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 50 c3 00 00 00 00 00 
+Attach flowrings pool for 132 rings
+Runner DHD PCIE: vendor<0x14e4> device<0xaa52> bus<1> slot<0>
+PCIE_1_MISC::RC_BAR2_CONFIG_LO           0x80074034 = 0x8000000B
+PCIE_1_MISC::RC_BAR2_CONFIG_HI           0x80074038 = 0x00000000
+PCIE_1_MISC::UBUS_BAR2_CONFIG_REMAP      0x800740B4 = 0x80000001
+Initial configuration
+=================================
+	rx_post_flow_ring_base_addr : c0c20000
+	tx_post_flow_ring_base_addr : 0
+	rx_complete_flow_ring_base_addr : c0c28000
+	tx_complete_flow_ring_base_addr : c0c1c000
+
+	r2d_wr_arr_base_addr : ffdf7000
+	d2r_rd_arr_base_addr : ffdef002
+	r2d_rd_arr_base_addr : ffde7000
+	d2r_wr_arr_base_addr : ffdeb002
+	tx_post_mgmt_arr_base_addr : ffde3000
+	tx_post_mgmt_arr_base_phys_addr : c3f000
+
+	r2d_wr_arr_base_phys_addr : c3d000
+	d2r_rd_arr_base_phys_addr : c35002
+	r2d_rd_arr_base_phys_addr : c3e000
+	d2r_wr_arr_base_phys_addr : c13002
+
+	Doorbell ISR : bf7601c4
+	Doorbell CTX : c9eb5200
+Runner DHD Offload initialization complete
+CUR_ETHERADDR : 6 
+14 59 c0 66 6f 29 
+dhd_sync_with_dongle: GET_REVINFO device 0x43bb, vendor 0x14e4, chipnum 0xaa52
+Dongle Host Driver, version 7.14.131.59.cpe4.16L04.0-kdb
+Compiled in drivers/net/wireless/bcmdhd on Jul 24 2018 at 13:30:05
+wfd_registerdevice Successfully registered dev wl0 ifidx 0 wfd_idx 0
+PCI_PROBE:  bus 1, slot 0,vendor 14E4, device 4365(good PCI location)
+dhdpcie_init: can't find adapter info for this chip
+PCI: enabling device 0000:01:00.0 (0140 -> 0142)
+DHD: dongle ram size is set to 1835008(orig 1835008) at 0x200000
+Creating CPU ring for queue number 1 with 128 packets descriptor=0xbf11b7c4
+ Done initializing Ring 1 Base=0xffde2000 End=0xffde2800 calculated entries= 128 RDD Base=0x00c36000 descriptor=0xbf11b7c4
+RDPA returned tx wakeup reg = <0x80299004>, val = <0x11000000>
+RDPA returned rx wakeup reg = <0x8029a004>, val = <0x27000000>
+dhd_attach: wl1: pre-allocated buffer mode is disabled (allocskbsz=0)
+dhd_attach(): thread:dhd_watchdog_thread:1bc started
+dhd_attach(): thread:dhd1_dpc:1bd started
+dhd_deferred_work_init: work queue initialized 
+Creating CPU ring for queue number 2 with 1024 packets descriptor=0xbf2dd668
+ Creating CPU ring for queue number 3 with 1024 packets descriptor=0xbf2dd684
+  wfd_bind: Dev wl%d wfd_idx 1 wl_radio_idx 1 Type fkb configured WFD thread wfd1-thrd minQId/maxQId (10/11), status (0) qmask 0xc
+Instantiating WFD 1 thread
+dhd_bus_download_firmware: firmware path=/etc/wlan/dhd, nvram path=
+dhdpcie_ramsize_adj: Enter
+dhdpcie_ramsize_adj: Adjust dongle RAMSIZE to 0x200000
+dhdpcie_download_code_file: download firmware /etc/wlan/dhd/4366b1/rtecdc.bin
+wl:srom/otp not programmed, using main memory mapped srom info(wombo board)
+wl: ID=pci/0/1/0/
+wl: chiprev 3
+wl: use /etc/wlan/bcm4366b1_V7610_map.bin
+wl: loading /etc/wlan/bcm4366b1_V7610_map.bin
+wl: updating srom from flash...
+wl: reading /etc/wlan/bcmcmn_nvramvars.bin, file size=20
+wl: reading /etc/wlan/bcm4366_nvramvars.bin, file size=20
+Replace or append with internal Mac Address
+dhdpcie_bus_write_vars: Download, Upload and compare of NVRAM succeeded.
+PCIe shared addr (0x0029f0d0) read took 66023 usec before dongle is ready
+DMA RX offset from shared Area 0
+dhdpcie_readshared: Dongle advertizes 2 size indices
+dhdpcie_readshared: Host support DMAing indices: H2D:1 - D2H:1. FW supports it
+H2D DMA WR INDX : array size 544 = 2 * 266
+D2H DMA RD INDX : array size 32 = 2 * 3
+D2H DMA WR INDX : array size 32 = 2 * 3
+H2D DMA RD INDX : array size 544 = 2 * 266
+ring_info_raw: 56 
+ec 63 3f 00 bc 74 3f 00 d0 76 3f 00 e4 78 3f 00 
+ea 78 3f 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 0a 01 00 00 
+dhdpcie_readshared: max H2D queues 266
+dhd_bus_start: Initializing 266 h2drings
+dhd_runner_profile_init: N+M profile = 3 01:1024 -1:2048 -1:1024 -1:0512 01:0512
+dhd_runner_policy_init: N+M Policy = 0 1 (HW)
+dhd_bus_cmn_writeshared:
+  0000: 00 30 c4 00 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 80 c4 00 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 40 c4 00 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 00 c5 00 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 80 c5 00 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 00 60 08 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 10 00 08 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 70 c3 00 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 e0 c6 00 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 d0 c6 00 00 00 00 00 
+dhd_bus_cmn_writeshared:
+  0000: 00 50 c6 00 00 00 00 00 
+Attach flowrings pool for 264 rings
+Runner DHD PCIE: vendor<0x14e4> device<0x4365> bus<1> slot<0>
+PCIE_0_MISC::RC_BAR2_CONFIG_LO           0x80064034 = 0x8000000B
+PCIE_0_MISC::RC_BAR2_CONFIG_HI           0x80064038 = 0x00000000
+PCIE_0_MISC::UBUS_BAR2_CONFIG_REMAP      0x800640B4 = 0x80000001
+Initial configuration
+=================================
+	rx_post_flow_ring_base_addr : c0c48000
+	tx_post_flow_ring_base_addr : 0
+	rx_complete_flow_ring_base_addr : c0c58000
+	tx_complete_flow_ring_base_addr : c0c50000
+
+	r2d_wr_arr_base_addr : ffde1000
+	d2r_rd_arr_base_addr : ffde0002
+	r2d_rd_arr_base_addr : ffdde000
+	d2r_wr_arr_base_addr : ffddf002
+	tx_post_mgmt_arr_base_addr : ffdd6000
+	tx_post_mgmt_arr_base_phys_addr : c66000
+
+	r2d_wr_arr_base_phys_addr : c6d000
+	d2r_rd_arr_base_phys_addr : c65002
+	r2d_rd_arr_base_phys_addr : c6e000
+	d2r_wr_arr_base_phys_addr : c37002
+
+	Doorbell ISR : bf7601c4
+	Doorbell CTX : c9d33800
+Runner DHD Offload initialization complete
+dhd_rx_frame: net device is NOT registered. drop event packet
+dhd_rx_frame: net device is NOT registered. drop event packet
+CUR_ETHERADDR : 6 
+14 59 c0 66 6f 2a 
+dhd_sync_with_dongle: GET_REVINFO device 0x43c5, vendor 0x14e4, chipnum 0x4366
+Dongle Host Driver, version 7.14.131.59.cpe4.16L04.0-kdb
+Compiled in drivers/net/wireless/bcmdhd on Jul 24 2018 at 13:30:05
+wfd_registerdevice Successfully registered dev wl1 ifidx 0 wfd_idx 1
+Broadcom PCI Device 0x6313 has allocated with driver pcieport
+Broadcom PCI Device 0x6313 has allocated with driver pcieport
+dhd_module_init out
+Loading PCM shim driver
+Endpoint: endpoint_init entry
+
+
+*** We should be always use DECT in BCM6313**KFSBG ***
+
+Endpoint: endpoint_init COMPLETED
+ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+Warning! ehci_hcd should always be loaded before uhci_hcd and ohci_hcd, not after
+ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+++++ Powering up USB blocks
+xhci-hcd xhci-hcd.0: xHCI Host Controller
+xhci-hcd xhci-hcd.0: new USB bus registered, assigned bus number 1
+xhci-hcd xhci-hcd.0: irq 106, io mem 0x8000d000
+xHCI xhci_add_endpoint called for root hub
+xHCI xhci_check_bandwidth called for root hub
+hub 1-0:1.0: USB hub found
+hub 1-0:1.0: 0 ports detected
+xhci-hcd xhci-hcd.0: xHCI Host Controller
+xhci-hcd xhci-hcd.0: new USB bus registered, assigned bus number 2
+xHCI xhci_add_endpoint called for root hub
+xHCI xhci_check_bandwidth called for root hub
+hub 2-0:1.0: USB hub found
+hub 2-0:1.0: 2 ports detected
+ehci-platform ehci-platform.0: Generic Platform EHCI Controller
+ehci-platform ehci-platform.0: new USB bus registered, assigned bus number 3
+ehci-platform ehci-platform.0: irq 105, io mem 0x8000c300
+ehci-platform ehci-platform.0: USB 2.0 started, EHCI 1.00
+hub 3-0:1.0: USB hub found
+hub 3-0:1.0: 2 ports detected
+ohci-platform ohci-platform.0: Generic Platform OHCI Controller
+ohci-platform ohci-platform.0: new USB bus registered, assigned bus number 4
+ohci-platform ohci-platform.0: irq 104, io mem 0x8000c400
+hub 4-0:1.0: USB hub found
+hub 4-0:1.0: 2 ports detected
+usbcore: registered new interface driver usblp
+Initializing USB Mass Storage driver...
+usbcore: registered new interface driver usb-storage
+USB Mass Storage support registered.
+Broadcom 802.1Q VLAN Interface, v0.1
+brcm_otp_init entry
+RDPA Speed Service Command Driver
+RDPA DS WAN UDP Filter Command Driver
+Loading GRE kernel modules...
+gre: GRE over IPv4 demultiplexor driver
+ip_gre: GRE over IPv4 tunneling driver
+Starting SWMDK...
+Note: Loading 6300 MDK (default) driver for 0 chip 
+Switch MDK: unit = 1; phy_pbmEthernet Auto Power Down and Sleep: Enabled
+p = 0xf; config_pbmp = 0xf nophy_pbmp = 0x0
+Energy Efficient Ethernet: Enabled
+line 541 : [warning] multipule parameter splitter
+line 542 : [warning] multipule parameter splitter
+line 586 : [warning] multipule parameter splitter
+line 648 : [warning] multipule parameter splitter
+line 650 : [warning] multipule parameter splitter
+bcm_boot_launcher: warning: /etc/rc3.d/S50ayecom-process start returned 256
+Saving kernel bootup messages for dumpsysinfo...
+Starting CMS smd...
+
+===== Release Version V2.2.2.28 (build timestamp 2018.07.24-13:32:14) =====
+
+Powered down 
+
+[SSK] Set ETHERNET WAN Port Down
+Initializing CMS MDM in Pure181 mode
+[sched_delayed] sched: RT throttling activated
+ssk:error:37.833:mdm_setOrderValue:6697:Could not find Order param in objNode Pool (oid 1565)
+ssk:error:37.842:mdm_getOrderValue:6660:Could not find Order param in objNode Pool (oid 1565)
+ssk:error:37.842:mdm_setOrderValue:6697:Could not find Order param in objNode Pool (oid 1565)
+ssk:error:37.842:mdm_getOrderValue:6660:Could not find Order param in objNode Pool (oid 1565)
+ssk:error:38.048:mdm_addDefaultPortmirroringObjectCfg:982:mdm_addDefaultPortmirroringObjectCfg: exist port mirroring object !!
+
+modprobe: can't open '': No such file or directory
+iptables v1.4.16.3: can't initialize iptables table `nat': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+modprobe: can't open '': No such file or directory
+iptables v1.4.16.3: can't initialize iptables table `nat': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+modprobe: can't open '': No such file or directory
+iptables v1.4.16.3: can't initialize iptables table `filter': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+modprobe: can't open '': No such file or directory
+iptables v1.4.16.3: can't initialize iptables table `filter': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+modprobe: can't open '': No such file or directory
+iptables v1.4.16.3: can't initialize iptables table `filter': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+modprobe: can't open '': No such file or directory
+iptables v1.4.16.3: can't initialize iptables table `filter': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+modprobe: can't open '': No such file or directory
+iptables v1.4.16.3: can't initialize iptables table `filter': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+modprobe: can't open '': No such file or directory
+iptables v1.4.16.3: can't initialize iptables table `filter': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+modprobe: can't open '': No such file or directory
+iptables v1.4.16.3: can't initialize iptables table `filter': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+modprobe: can't open '': No such file or directory
+iptables v1.4.16.3: can't initialize iptables table `filter': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+>>>Debug:Light ON Power LED!!
+ssk:error:38.327:rcl_tempPool1CfgObject:1308:Generate SSL SHA256 Certificate from config
+
+rcl_rmtCfgObject++++++
+modprobe: can't open '': No such file or directory
+iptables v1.4.16.3: can't initialize iptables table `nat': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+modprobe: can't open '': No such file or directory
+iptables v1.4.16.3: can't initialize iptables table `filter': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+modprobe: can't open '': No such file or directory
+iptables v1.4.16.3: can't initialize iptables table `nat': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+modprobe: can't open '': No such file or directory
+iptables v1.4.16.3: can't initialize iptables table `filter': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+ssk:error:38.404:rcl_dniVPNServerCertCfgObject:13:rcl_dniVPNServerCertCfgObject Enter
+ssk:error:38.405:VPNConfig_update:78:VPNConfig_update Enter 78 cmd cp /var/etc/ipsec/ipsec.conf.base.enable /var/etc/ipsec/ipsec.conf.base
+/sbin/ipsec: line 25: uname: not found
+/sbin/ipsec: line 27: uname: not found
+Updating strongSwan IPsec failed: starter is not running
+/sbin/ipsec: line 25: uname: not found
+/sbin/ipsec: line 27: uname: not found
+ssk:error:42.423:rut_getDefaultGatewayList:5848:Could not get MDMOID_L3_FORWARDING, ret=9005
+modprobe: can't open '': No such file or directory
+iptables v1.4.16.3: can't initialize iptables table `filter': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+ssk:error:42.434:rcl_autosenseObject:2636:[rcl_autosenseObject] file:rcl_wan.c function:rcl_autosenseObject line:2636  username:none password:none 
+
+killall: logmonitor: no process killed
+Open /tmp/adsl_physical_status is failed 
+Open /tmp/mobile_physical_status is failed 
+Open /tmp/vdsl_physical_status is failed 
+Open /tmp/eth_physical_status is failed 
+ssk:error:42.448:rcl_failoverObject:2491:[failover] rcl_wan fix_line_status:0, adsl_link:0, vdsl_link:0, eth_link:0 
+
+ssk:error:42.449:rcl_failoverObject:2512:DSL physical status: 0, Mobile physical status: 0
+
+ssk:error:42.449:rcl_failoverObject:2518:start failovermonitor in ssk init.
+ssk:error:42.450:rcl_failoverObject:2526:start failover monitor 644 success!
+
+ssk:error:42.501:rcl_voiceLineObject:836:Cannot create line object
+
+ssk:error:42.502:mdm_activateObjects:788:rcl handler reports error=9002 on Line oid=549 iidStack={1,1,4}
+ssk:error:42.503:rcl_voiceLineObject:836:Cannot create line object
+
+ssk:error:42.503:mdm_activateObjects:788:rcl handler reports error=9002 on Line oid=549 iidStack={1,1,5}
+ssk:error:42.505:rcl_voiceLineObject:836:Cannot create line object
+
+ssk:error:42.505:mdm_activateObjects:788:rcl handler reports error=9002 on Line oid=549 iidStack={1,1,6}
+ssk:error:42.507:rcl_voiceLineObject:836:Cannot create line object
+
+ssk:error:42.507:mdm_activateObjects:788:rcl handler reports error=9002 on Line oid=549 iidStack={1,1,7}
+modprobe: can't open '': No such file or directory
+iptables v1.4.16.3: can't initialize iptables table `filter': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+ip_tables: (C) 2000-2006 Netfilter Core Team
+*** dslThread dslPid=670
+BcmAdsl_Initialize=0xBF1B9028, g_pFnNotifyCallback=0xBF1F0B94
+AdslCoreSetSDRAMBaseAddr: pAddr=0x0FE00000 sdramPageAddr=0xCFE00000
+BcmAdslCoreCalibrate: (cnt1-cnt)=0x0393512f, adslCoreCyclesPerMs=999770, BCMOS_MSEC_PER_TICK =1
+DYING GASP IRQ Disabled
+DYING GASP IRQ Enabled
+AdslCoreSetSdramImageAddr: lmem2=0x10010000, pgSize=0x0 sdramSize=0x11EB24
+AdslCoreSetSdramImageAddr: lmem2(0x10000) vs ADSL_PHY_SDRAM_BIAS(0x10000); origAddr=0xCFE10000 newAddr=0xCFE10000
+pSdramPHY=0xCFFFFFF8, 0x55555555 0x557DD575
+AdslCoreSetSdramImageAddr: sdramPageAddr=0xcfe00000, sdramImageAddr=0xcfe10000, sdramPhyImageAddr=0x10010000
+*** AdslCoreSetXfaceOffset: data[0]=0xFFF9006F data[1]=0x6FF90 ***
+*** XfaceOffset: 0x6FF90 => 0x6FF90 ***
+*** AdslCoreSetSdramTrueSize: data[0]=0xC799E7FF data[1]=0x38661800 ***
+*** AdslCoreSetSdramTrueSize: data[0]=0xFFE799C7 data[1]=0x186638 ***
+*** PhySdramSize got adjusted: 0x11EB24 => 0x186638 ***
+AdslCoreSharedMemInit: shareMemSize=432544(432544)
+__AdslCoreHwReset: pAdslX=0xfc76ff90
+__AdslCoreHwReset: pAdslX->sdramBaseAddr=0x0000e1af, pAdslX->gfcTable[]=0x0000e1cf, adslCorePhyDesc.sdramImageAddr=0xcfe10000
+AdslCoreHwReset:  pLocSbSta=c6fd0000 bkupThreshold=3072
+AdslCoreHwReset:  AdslOemDataAddr = 0xCFF0ED94, time=10 ms
+VersionInfo: A2pvbH042o.d26m
+***BcmDiagsMgrRegisterClient: 0 ***
+dgasp: kerSysRegisterDyingGaspHandler: dsl0 registered 
+bcmxtmcfg: ChipId Rev-b0 
+bcmxtmcfg: DS xDSL G.inp Mode = DISABLED 
+bcmxtmcfg: xDSL G.Fast Mode = DISABLED 
+bcmxtmrt: PTM/ATM Non-Bonding Mode configured in system
+bcmxtmcfg: Out of sequence call to XTM_ASM_HANDLER::Uninitialize().  Recovering.
+bcmxtmcfg: ATM Bonding configured in system. Fallback mode = Enabled 
+bcmxtmcfg: Bonding State is DATA_IDLE 
+bcmxtmcfg: SID MODE SET to 12 BIT MODE 
+bcmxtmcfg: ATM Bonding Mgmt Log Area = c6f02d18 
+bcmxtmcfg: gulXtmMonitorValid(0xbf1a9130) = 1 
+ssk:error:44.234:processNewMdmObject:3342:param X_BROADCOM_COM_SRA value On (addr=0x1b1facc) is not in sADDRCONF(NETDEV_UP): eth0: link is not ready
+hared mem
+ssk:error:44.234:mdm_activateObjects:788:rcl handler reports error=9003 on Line oid=1062 iidSADDRCONF(NETDEV_UP): eth1: link is not ready
+tack={1}
+ADDRCONF(NETDEV_UP): eth2: link is not ready
+ADDRCONF(NETDEV_UP): eth3: link is not ready
+ADDRCONF(NETDEV_UP): eth4: link is not ready
+device eth1 entered promiscuous mode
+device eth2 entered promiscuous mode
+device eth3 entered promiscuous mode
+device eth4 entered promiscuous mode
+ADDRCONF(NETDEV_UP): br0: link is not ready
+ssk:error:44.564:rcl_dev2Ipv4AddressObject:521:
+[Josh] Generate DUT_br0_ip file
+
+ssk:error:44.684:mdm_getOrderValue:6660:Could not find Order param in objNode Pool (oid 1565)
+ssk:error:44.691:mdm_getOrderValue:6660:Could not find Order param in objNode Pool (oid 1565)
+ssk:error:44.695:is_autosense_running:821:
+Autosensing Process is running, PID=-1!
+
+ssk:error:44.695:rutQosApp_startQosApp:862:
+There is wan interface, do not start Qos Daemon!
+
+ssk:error:44.697:rcl_dev2QosAppObject:667:Add new qos-app instance...
+ssk:error:44.699:is_autosense_running:821:
+Autosensing Process is running, PID=-1!
+
+ssk:error:44.699:rutQosApp_startQosApp:862:
+There is wan interface, do not start Qos Daemon!
+
+ssk:error:44.700:rcl_dev2QosAppObject:667:Add new qos-app instance...
+ssk:error:44.702:is_autosense_running:821:
+Autosensing Process is running, PID=-1!
+
+ssk:error:44.702:rutQosApp_startQosApp:862:
+There is wan interface, do not start Qos Daemon!
+
+ssk:error:44.702:rcl_dev2QosAppObject:667:Add new qos-app instance...
+ssk:error:44.705:is_autosense_running:821:
+Autosensing Process is running, PID=-1!
+
+ssk:error:44.705:rutQosApp_startQosApp:862:
+There is wan interface, do not start Qos Daemon!
+
+ssk:error:44.705:rcl_dev2QosFlowObject:733:Add qos-flow instance...
+ssk:error:44.707:is_autosense_running:821:
+Autosensing Process is running, PID=-1!
+
+ssk:error:44.707:rutQomonitor task is initialized pid= 566 
+sApp_startQosApp:862:
+There is wan interface, do not start Qos Daemon!
+
+ssk:error:44.707:rcl_dev2QosFlowObject:733:Add qos-flow instance...
+ssk:error:44.710:is_autosense_running:821:
+Autosensing Process is running, PID=-1!
+
+ssk:error:44.710:rutQosApp_startQosApp:862:
+There is wan interface, do not start Qos Daemon!
+
+ssk:error:44.710:rcl_dev2QosFlowObject:733:Add qos-flow instance...
+ssk:error:44.713:is_autosense_running:821:
+Autosensing Process is running, PID=-1!
+
+ssk:error:44.713:rutQosApp_startQosApp:862:
+There is wan interface, do not start Qos Daemon!
+
+ssk:error:44.722:rcl_dev2QosShaperObject:518:[QoS Shaper] Add new qos-shaper instance...
+[FailoverMonitor] Time=44,main,2331:tty port /dev/ttyUSB2
+[FailoverMonitor] Time=44,main,2345:bootup_flag 1
+[FailoverMonitor] Time=44,main,2349:failover first bootup, disable mobile!!!
+[FailoverMonitor] Time=44,disable_mobile,1339:MBB already disabled!!!
+[FailoverMonitor] Time=44,main,2352:disable mobile success when failovermonitor start!!
+[FailoverMonitor] Time=44,main,2361:failover_start_time 44
+[FailoverMonitor] Time=44,save_configpool_failover,1844:failoverType wan_failure
+/bin/smd:error:45.035:oal_launchOnBoot:474:################################## send system boot msg to tr69c, state 0
+
+starting pid 766, tty '': '-/bin/sh -l -c consoled'
+wlmngr2: invalid option -- m
+WLMNGR: unsupported option 63, ignored
+tr69c:error:47.398:retrieveTR69StatusItems:368:0: restoring (code=1) 1 BOOT
+tr69c:error:47.407:updateTr69cCfgInfo_dev2:681:connReqURL=http://58.171.121.139:7547/ ==> connReqIPAddr=58.171.121.139 connReqPath=/
+tr69c:error:47.407:updateTr69cCfgInfo_dev2:694:could not build full path to 58.171.121.139
+tr69c:error:47.407:updateTr69cCfgInfo_dev2:773:acsState.informInterval 86400 acsCfg->periodicInformInterval 86400
+tr69c:error:47.861:readMessageFromSmd:928:got SYSTEM_BOOT from smd, adding eIEBoot to informEvList
+ssk:error:48.298:intfStack_propagateStatusOnSingleEntryLocked:1169:in higherLayer is IP.Interface special case!
+Netfilter messages via NETLINK v0.30.
+nf_conntrack version 0.5.0 (3557 buckets, 14228 max)
+ctnetlink v0.93: registering with nfnetlink.
+xt_time: kernel timezone is -0000
+ssk:error:49.603:rcl_dev2Ipv4AddressObject:521:
+[Josh] Generate DUT_br0_ip file
+
+iptables: Bad rule (does a matching rule exist in that chain?).
+iptables: Bad rule (does a matching rule exist in that chain?).
+iptables: Bad rule (does a matching rule exist in that chain?).
+iptables: Bad rule (does a matching rule exist in that chain?).
+iptables: Bad rule (does a matching rule exist in that chain?).
+iptables: No chain/target/match by that name.
+ssk:error:49.780:rutIpt_initNat:1734:>>>>>>>>>>>br0
+ssk:error:49.809:rutIpt_initNat:1739:AYECOM_GUEST_NETWORK_ADD_TO_BR1
+ssk:error:49.817:rutIpt_initNat:1759:failed to get subnet or netmask info for br1!
+ssk:error:49.818:add_virtaulserver_chains:3198:add virtaul server.
+iptables: No chain/target/match by that name.
+iptables: No chain/target/match by that name.
+iptables: No chain/target/match by that name.
+ssk:error:50.314:rut_block_from_guest:5361:start rut_block_from_guest()!!
+iptables: Chain already exists.
+iptables: Chain already exists.
+Bridging LAN side interface in the production mode: eth1Bridging LAN side interface in the production mode: eth2Bridging LAN side interface in the production mode: eth3Bridging LAN side interface in the production mode: eth4All services associated with br0 is activated.
+iptables: No chain/target/match by that name.
+ssk:error:50.548:intfStack_propagateStatusOnSingleEntryLocked:1169:in higherLayer is IP.Interface special case!
+All services associated with br1 is activated.
+iptables: No chain/target/match by that name.
+BCM963137 Broadband Router
+ssk:error:50.691:ssk_init:1095:get traffic control cfg success, enable 0
+[USB] usb info
+[USB] enable:1
+[USB] vendor:(null)
+[USB] model:(null)
+[USB] eject:0
+insmod: can't insert '/lib/modules/3.4.11-rt19/kernel/drivers/usb/storage/usb-storage.ko': File exists
+insmod: can't insert '/lib/modules/3.4.11-rt19/kernel/drivers/usb/class/usblp.ko': File exists
+usbcore: registered new interface driver option
+USB Serial support registered for GSM modem (1-port)
+ssk:error:51.006:ssk_init:1131:start add wifi guest bridge!!!!!!!!!!!!!!!!!!!
+ssk:error:51.007:rut2_getWlGuest_access:1015:guest1_access 1
+
+ssk:error:51.007:rut2_addWlGuestBridge:667:Entered: wireless intf groupName=w1
+ssk:error:51.007:rut2_addWlGuestBridge:672:Add bridge entry failed. groupName w1 already exists
+ssk:error:51.007:rut2Bridge_assocFilterIntfToBridge_dev2:602:Entered: ifName=wl0.1 intfgroup=w1
+ssk:error:51.110:rut2Bridge_assocFilterIntfToBridge_dev2:646:Exit: ret=0
+ssk:error:51.110:rut2Bridge_assocFilterIntfToBridge_dev2:602:Entered: ifName=wl1.1 intfgroup=w1
+
+#################################################################################################
+
+					VOIP START				
+#################################################################################################
+BOS: Enter bosInit 
+bosTimerInit
+Enter bosAppInit Exit bosAppInit BOS: Exit bosInit 
+ssk:error:51.166:rut2Bridge_assocFilterIntfToBridge_dev2:646:Exit: ret=0
+ssk:error:51.166:rut_block_from_guest:5361:start rut_block_from_guest()!!
+iptables: Chain already exists.
+iptables: Chain already exists.
+Powered up 
+
+[SSK] Set ETHERNET WAN Port Up
+voipCmsMutexLockInit: Created MDM MutexvoipKernelInit: loaded endpointdd, rc=0
+tpUpdateLocaleProfile: Openning file /etc/telephonyProfiles.d/AUS_profile.xml ...
+
+tpUpdateLocaleProfile: the size of file /etc/telephonyProfiles.d/AUS_profile.xml is 25053
+
+tpFile_copyToBuffer: line 84, filename /etc/telephonyProfiles.d/AUS_profile.xml
+
+Got config file from /etc/telephonyProfiles.d/AUS_profile.xml (len=25053), validating....
+
+set endpoint provItem toneProfile (202), value = 0x00000000 0x00000001 0x00000000
+set endpoint provItem toneProfile (207), value = 0x00001388 0x00000001 0x00000000
+set endpoint provItem toneProfile (214), value = 0x00001388 0x00000001 0x00000000
+set endpoint provItem toneProfile (203), value = 0x00001388 0x00000001 0x00000000
+set endpoint provItem toneProfile (201), value = 0x00000000 0x00000001 0x00000000
+set endpoint provItem toneProfile (205), value = 0x00001388 0x00000002 0x00000000
+set endpoint provItem toneProfile (200), value = 0x00001388 0x00000001 0x00000000
+set endpoint provItem toneProfile (206), value = 0x00001388 0x00000002 0x00000000
+set endpoint provItem toneProfile (204), value = 0x00001388 0x00000001 0x00000000
+set endpoint provItem toneProfile (219), value = 0x00000009 0x00000001 0x00000000
+set endpoint provItem toneProfile (217), value = 0x00001388 0x00000001 0x00000000
+set endpoint provItem toneProfile (218), value = 0x00001388 0x00000001 0x00000000
+set endpoint provItem toneProfile (223), value = 0x00001388 0x00000001 0x00000000
+set endpoint provItem toneProfile (224), value = 0x00001388 0x00000001 0x00000000
+set endpoint provItem toneProfile (225), value = 0x00000000 0x00000002 0x00000001
+set endpoint provItem toneProfile (208), value = 0x00001388 0x00000002 0x00000001
+set endpoint provItem toneProfile (209), value = 0x00001388 0x00000002 0x00000001
+set endpoint provItem toneProfile (210), value = 0x00001388 0x00000002 0x00000001
+set endpoint provItem toneProfile (211), value = 0x00001388 0x00000002 0x00000001
+set endpoint provItem toneProfile (212), value = 0x00001388 0x00000001 0x00000001
+set endpoint prBOS: Enter bosInit 
+ovItem ringProfile (8), value = 0x00000001 0x00000003 0xCF000000
+set endpointBOS: Exit bosInit 
+ provItem ringProfile (9), value = 0x00000001 0x00000000 0x000001F0
+set endpoint provItem ringProfile (0), value = 0x00000001 0x00000003 0xC33C0000
+set endpoint provItem ringProfile (1), value = 0x00000001 0x00000003 0xC33C0000
+set endpoint provItem ringProfile (2), value = 0x00000001 0x00000003 0xC3000000
+set endpoint provItem ringProfile (3), value = 0x00000001 0x00000003 0x3C000000
+set endpoint provItem ringProfile (4), value = 0x00000001 0x00000003 0xC0000000
+set endpoint provItem ringProfile (5), value =******* DSP: Found BCM63138 *******
+******* DSP: In PCM Mode *******
+******* DSP: PCM running in 16 bit mode *******
+ 0x00000001 0x00000003 0xCgInterruptCounter     = 0xBFAEFFA4 
+30C0000
+set gInterruptErrors      = 0xBFAEFFA8 
+endpoint provhalShimEntryCount     = 0x00000003 
+Item ringProfile (6), value = 0x00000001 0x00000003 gDectTestMode           = 0xbfaf00f0 
+0x0CF00000
+sdectBuffStart           = 0xbfaf00d8 
+et endpoint pgDectRxOutOfSyncCounter = 0xbfaf00f4 
+rovItem ringPgDectTxOutOfSyncCounter = 0xbfaf00f8 
+rofile (7), vddrAddrTxV              = 0xbfaf007c 
+alue = 0x00000001 0x00000003 0x0C300000ddrAddrRxV              = 0xbfaf0080 
+
+set endpoin32 ms ECAN tail-length
+t provItem Mi*** dmaCtl[0].rx[0].descVirt = 0xFFDBF000
+nHookFlash (4*** dmaCtl[0].rx[1].descVirt = 0xFFDBF008
+00), value = 40
+set endpo*** dmaCtl[0].tx[0].descVirt = 0xFFDBF7D0
+int provItem *** dmaCtl[0].tx[1].descVirt = 0xFFDBF7D8
+MaxHookFlash (401), value = 140
+set endpoint provItem PlsDlInter*** buffer size: 640
+digitTime (40*** Ownership for TX desc 1 not set. Use this buffer.
+2), value = 3Binding 0xc6f516a0
+50
+set endpoint provItem PlsDlMinMakeTime (403), value = 28
+set endpoint provItem PlsDlMaxMakeTime (404), value = 46
+set endpoint provItem P[DBG xdrv_slic] slicSi32261Init: (ts: 52s 178ms):SLIC: Starting 32261 device and line initializion...
+lsDlMinBreakTime (405), value = 50
+set endpoint provItem PlsDlMaxBreakTime (406), value = 76
+set endpoint provItem MinConnect (423), value = 100
+set endpoint provItem MinDisconnect (424), value = 250
+set endpoint provItem CIDMode (407), value = 0
+set endpoint provItem CIDFskAfterRing (408), value = 750
+set endpoint provItem CIDFskAfterDTAS (409), value = 100
+set endpoint provItem CIDFskAfterRPAS (410), value = 100
+set endpoint provItem CIDRingAfterFSK (411), value = 100
+set endpoint provItem CIDDTASAfterLR (412), value = 100
+set endpoint provItem CIDSigProtocol (413), value = 1
+set endpoint provItem CallWtgDelay (11), value = 4400
+set endpoint provItem VMWIMode (414), value = 6
+set endpoint provItem VMWIFskAfterDTAS (416), value = 100
+set endpoint provItem VMWIFskAfterRPAS (417), value = 100
+set endpoint provItem VMWIDTASAfterLR (418), value = 100
+set endpoint provItem VMWISigProtocol (415), value = 3
+set endpoint provItem VMWIMsgFormat (427), value = 1
+set endpoint provItem DtmfDbLevel (2202), value = 4
+set endpoint provItem DtmfPulseTime (2203), value = 100
+set endpoint provItem PowerRingFrequency (2601), value = 25
+set endpoint provItem RingWaveform (2602), value = 0
+set endpoint provItem HighVoltageRingSupport (2600), value = 1
+set endpoint provItem RingVoltage (2603), value = 50
+set endpoint provItem RingDCOffset (2604), value = 0
+set endpoint provItem PteDetectAdmin (428), value = 4
+set endpoint provItem PteMinDetectPower (429), value = 39
+set endpoint provItem PveEgressVolume (430), value = 0
+set endpoint provItem CIDFskParmsProfile (425), value = 0x04B00087 0x012C0898 0x1E2400B4
+set endpoint provItem CIDDtmfParmsProfile (426), value = 0x00460005 0x000D0E0C 0x00FF0E01
+tpUpdateLocaleProfile: config file from /etc/telephonyProfiles.d/AUS_profile.xml is OK for country 0
+interface wl0.1 does not exist!
+interface wl0.2 does not exist!
+ifconfig: ioctl 0x8913 failed: No such device
+ifconfig: SIOCSIFADDR: No such device
+ssk:error:52.623:rutLan_start_netscan_dev2:268:################ start netscan on br0!!
+
+ssk:error:52.632:lanuch_netscan_bootup:1343:[Netscan] brifname:br0,pid:1469
+
+ssk:error:52.633:rutLan_start_netscan_dev2:268:################ start netscan on br1!!
+
+ssk:error:52.642:lanuch_netscan_bootup:1343:[Netscan] brifname:br1,pid:1472
+
+[DBG xdrv_slic] deviceSiLabsReset: (ts: 52s 694ms):SLIC: Reset applied on GPIO pin 4
+The attached devices demo is Running ...
+The attached device[DBG xdrv_slic] initSiLabsDevice: (ts: 52s 707ms):SLIC: Initializing SiLabs device 0
+s demo is Running ...
+interface wl0.3 does not exist!
+ifconfig: ioctl 0x8913 failed: No such device
+ifconfig: SIOCSIFADDR: No such device
+ssk:error:53.060:rutLan_start_netscan_dev2:268:################ start netscan on br0!!
+
+ssk:error:53.061:rutLan_start_netscan_dev2:268:################ start netscan on br1!!
+
+interface wl0.1 does not exist!
+interface wl0.1 does not exist!
+interface wl0.1 does not exist!
+interface wl1.1 does not exist!
+interface wl1.2 does not exist!
+ifconfig: ioctl 0x8913 failed: No such device
+ifconfig: SIOCSIFADDR: No such device
+##############  Into Si3226x_LBCal ############
+ssk:error:54.106:rutLan_start_netscan_dev2:268:################ start netscan on br0!!
+
+ssk:error:54.106:rutLan_start_netscan_dev2:268:################ start netscan on br1!!
+
+interface wl1.3 does not exist!
+ifconfig: ioctl 0x8913 failed: No such device
+ifconfig: SIOCSIFADDR: No such device
+ssk:error:54.279:rutLan_start_netscan_dev2:268:################ start netscan on br0!!
+
+ssk:error:54.280:rutLan_start_netscan_dev2:268:################ start netscan on br1!!
+
+interface wl1.1 does not exist!
+interface wl1.1 does not exist!
+jffs2: warning: (566) jffs2_sum_write_data: Summary too big (-32 data, -803 pad) in eraseblock at 003a0000
+interface wl1.1 does not exist!
+ssk:error:55.147:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.1.Port.92, ret=9005
+ssk:error:55.149:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.1.Port.93, ret=9005
+ssk:error:55.150:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.1.Port.94, ret=9005
+ssk:error:55.151:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.1.Port.95, ret=9005
+ssk:error:55.152:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.1.Port.96, ret=9005
+ssk:error:55.154:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.1.Port.98, ret=9005
+ssk:error:55.155:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.1.Port.99, ret=9005
+ssk:error:55.157:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.1.Port.100, ret=9005
+ssk:error:55.158:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.1.Port.110, ret=9005
+ssk:error:55.160:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.1.Port.111, ret=9005
+interface wl0.2 does not exist!
+interface wl0.3 does not exist!
+interface wl1.2 does not exist!
+interface wl1.3 does not exist!
+wlctl: Unsupported
+bringdown interface:0
+ssk:error:56.644:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.2.Port.16, ret=9005
+ssk:error:56.645:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.2.Port.17, ret=9005
+ssk:error:56.647:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.2.Port.20, ret=9005
+ssk:error:56.648:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.2.Port.21, ret=9005
+ssk:error:57.019:intfStack_propagateStatusOnSingleEntryLocked:1169:in higherLayer is IP.Interface special case!
+ssk:error:57.212:intfStack_propagateStatusOnSingleEntryLocked:1169:in higherLayer is IP.Interface special case!
+dhd_wmf_igs_broadcast: WMF: send failure
+IGMP Query send failed
+ssk:error:57.488:ssk_main:831:cannot handle msg type 0x10000802 from 20 (flags=0x10004)
+wlctl: Unsupported
+tr69c:error:57.549:saveTR69StatusItems:196:saving 1 events
+tr69c:error:57.549:saveTR69StatusItems:204:0: saving (code=1) 1 BOOT
+tr69c:error:57.577:saveTR69StatusItems:225:add_gwState.acsConnReqPath /4e88bf358a06d1c414171c3f13c08ca8
+tr69c:error:57.579:main_cleanup:1576:exiting with code 0
+wlctl: Unsupported
+wlctl: Unsupported
+ifconfig: wl0.2: error fetching interface information: Device not found
+[DBG xdrv_slic] initSiLabsDevice: (ts: 58s 218ms):SLIC: SiLabs device BOM Type: 0
+[DBG xdrv_slic] initSiLabsDevice: (ts: 58s 226ms):SLIC: SiLabs device 0 initialized OK
+[DBG xdrv_slic] initSiLabsLines: (ts: 58s 235ms):SLIC: SiLabs Locale set to 0
+[DBG xdrv_slic] initSiLabsLines: (ts: 58s 243ms):SLIC: Initializing SiLabs FXS line 0
+ifconfig: wl0.3: error fetching interface information: Device not found
+[DBG xdrv_slic] initSiLabsLines: (ts: 58s 304ms):FXS channel 0 Rx Gain: -9
+[DBG xdrv_slic] initSiLabsLines: (ts: 58s 313ms):FXS channel 0 Tx Gain: -3
+ifconfig: wl1.2: error fetching interface information: Device not found
+[DBG xdrv_slic] initSiLabsLines: (ts: 58s 354ms):SLIC: FXS line 0 RX timeslot = 5 
+[DBG xdrv_slic] initSiLabsLines: (ts: 58s 363ms):SLIC: FXS line 0 TX timeslot = 5 
+[DBG xdrv_slic] initSiLabsLines: (ts: 58s 371ms):SLIC: SiLabs FXS line 0 initialized OK
+[DBG xdrv_slic] initSiLabsLines: (ts: 58s 381ms):SLIC: Initializing SiLabs FXS line 1
+ifconfig: wl1.3: error fetching interface information: Device not found
+[DBG xdrv_slic] initSiLabsLines: (ts: 58s 424ms):FXS channel 1 Rx Gain: -9
+[DBG xdrv_slic] initSiLabsLines: (ts: 58s 432ms):FXS channel 1 Tx Gain: -3
+[DBG xdrv_slic] initSiLabsLines: (ts: 58s 471ms):SLIC: FXS line 1 RX timeslot = 6 
+[DBG xdrv_slic] initSiLabsLines: (ts: 58s 482ms):SLIC: FXS line 1 TX timeslot = 6 
+[DBG xdrv_slic] initSiLabsLines: (ts: 58s 491ms):SLIC: SiLabs FXS line 1 initialized OK
+[DBG xdrv_slic] slicSi32261Init: (ts: 58s 500ms):SLIC: 32261 device 0 and FXS initializion COMPLETED OK !
+ifconfig: wl0.1: error fetching interface information: Device not found
+ifconfig: wl1.1: error fetching interface information: Device not found
+ssk:error:58.719:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.1.Port.112, ret=9005
+ssk:error:59.007:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.1.Port.113, ret=9005
+[DBG xdrv_slic] OpenDaa   : (ts: 59s 49 ms):     DAA DBG: Successful READ!!!! count = 0 
+[DBG xdrv_slic] StartDaa  : (ts: 59s 67 ms): DAA DBG: ISOCAP lock count = 0 
+[DBG xdrv_slic] StartDaa  : (ts: 59s 76 ms):Si3050 SLAC Initialised, Line side device = Si: 3019 (0x3)
+[DBG xdrv_slic] StartDaa  : (ts: 59s 87 ms):System dev rev: 0x5, Line dev rev: 0x6
+[DBG xdrv_slic] StartDaa  : (ts: 59s 96 ms):Line dev status: FDT:0x1, LCS: 0x0
+[DBG xdrv_slic] StartDaa  : (ts: 59s 104ms):DAA initialized with country code 0
+[DBG xdrv_slic] daaSi3050Init: (ts: 59s 116ms):DAA Device Init completed. 
+boardHalInit completed
+DSP: Interrupt Ids
+---------------
+InterruptId      = 148
+ssk:error:59.299:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.1.Port.114, ret=9005
+EndpointInit completed
+dgasp: kerSysRegisterDyingGaspHandler: endpoint registered 
+VoipKernelInit: Successfully initialized Endpoint driver
+[DBG xdrv_slic] daaSi3050ModeControl: (ts: 59s 874ms):DAA: Enable on-hook Caller ID receive. 
+ssk:error:59.893:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.1.Port.116, ret=9005
+ssk:error:60.215:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.1.Port.117, ret=9005
+ssk:error:60.456:processIntfStackLowerLayersChangedMsg:186:getStatusFromFullPath failed for Device.Bridging.Bridge.1.Port.118, ret=9005
+wl0: cmd=3: Invalid argument
+wl0: cmd=3: Invalid argument
+(ssk) Wifi Lan wl0 link up
+device wl0 entered promiscuous mode
+br0: port 5(wl0) entered forwarding state
+br0: port 5(wl0) entered forwarding state
+ADDRCONF(NETDEV_CHANGE): br0: link becomes ready
+ssk:error:60.833:rutLan_start_netscan_dev2:268:################ start netscan on br0!!
+
+ssk:error:60.834:rutLan_start_netscan_dev2:268:################ start netscan on br1!!
+
+wlctl: Unsupported
+wlctl: Unsupported
+Sorry, rule does not exist.
+Sorry, rule does not exist.
+WPS Device PIN = XXXXXXXX
+device wl0 left promiscuous mode
+br0: port 5(wl0) entered disabled state
+interface wl0.1 does not exist!
+======================= start adjust mumimo enable, idx 0
+========== enable MUMIMO =======, 1
+========== enable MUMIMO =======, cmd wl -i wl1 down; wl -i wl1 mu_features 1; wl -i wl1 txbf_bfe_cap 2; wl -i wl1 txbf_bfr_cap 2; wl -i wl1 up;
+Debug:Wlan  2.4G On  5G On
+wlctl: Unsupported
+[VODSL] cfg_get_ipAddress 192.168.15.1
+bringdown interface:1
+dhd_wmf_igs_broadcast: WMF: send failure
+IGMP Query send failed
+wlctl: Unsupported
+wlctl: Unsupported
+wlctl: Unsupported
+ifconfig: wl0.2: error fetching interface information: Device not found
+ifconfig: wl0.3: error fetching interface information: Device not found
+ifconfig: wl1.2: error fetching interface information: Device not found
+ifconfig: wl1.3: error fetching interface information: Device not found
+ifconfig: wl0.1: error fetching interface information: Device not found
+ifconfig: wl1.1: error fetching interface information: Device not found
+wl1: cmd=3: Invalid argument
+wl1: cmd=3: Invalid argument
+wlctl: Unsupported
+wlctl: Unsupported
+(ssk) Wifi Lan wl1 link up
+device wl1 entered promiscuous mode
+br0: port 5(wl1) entered forwarding state
+br0: port 5(wl1) entered forwarding state
+ssk:error:64.872:rutLan_start_netscan_dev2:268:################ start netscan on br0!!
+
+ssk:error:64.873:rutLan_start_netscan_dev2:268:################ start netscan on br1!!
+
+Sorry, rule does not exist.
+Sorry, rule does not exist.
+device wl0 entered promiscuous mode
+br0: port 6(wl0) entered forwarding state
+br0: port 6(wl0) entered forwarding state
+ssk:error:65.175:rutLan_start_netscan_dev2:268:################ start netscan on br0!!
+
+ssk:error:65.175:rutLan_start_netscan_dev2:268:################ start netscan on br1!!
+
+usb monitor init end...
+File Size: from 0 change to 343
+[EXPORT] /proc/scsi/scsi to /tmp/USBMON_scsi
+[EXPORT] /proc/partitions to /tmp/USBMON_partitions
+[EXPORT] Open /proc/scsi/usb-storage fail, ERR:2
+[usbmonitor] getSCSI_State:[4], usbmon_stat:[3]
+[usbmonitor] find no usb device, and will be unmounted
+[usbmonitor] Restart Samba!
+UPDATE Done
+900 sec
+device wl1 left promiscuous mode
+br0: port 5(wl1) entered disabled state
+interface wl1.1 does not exist!
+device wl1 entered promiscuous mode
+br0: port 5(wl1) entered forwarding state
+br0: port 5(wl1) entered forwarding state
+ssk:error:69.365:rutLan_start_netscan_dev2:268:################ start netscan on br0!!
+
+ssk:error:69.365:rutLan_start_netscan_dev2:268:################ start netscan on br1!!
+
+
++++++++++Start Voice:Deactive PSTN relay Model print+++++++++
+sntp: host not found.
+[SWMDK Auto Sense]WAN Link down
+[SWMDK Auto Sense] Ethernet eth status:eth0 
+[RADVD] Create /var/radvd_normal_restart file!
+
+Login: 

@@ -158,6 +158,14 @@ The layout is the stock kernel's MTD table. How CFE picks an image is in
 
 ## Console and boot
 
+[v7610-startup.txt](v7610-startup.txt) is the **original boot log** of
+the unit as it came, captured on the serial console: CFE ROM and RAM,
+then the stock Linux 3.4.11-rt19 (Netgear firmware) up to its `Login:`
+prompt. It's useful for the stock driver messages, CFE's settings and
+the board's probe order. The unit's MAC address and its WPS device PIN
+are masked (`xx:xx:xx:xx:xx:xx`, `XXXXXXXX`); everything else is as
+captured.
+
 - **Serial:** 3.3 V UART at 115200 8N1 on header **J2**, the 4-pin
   header just left of the large heatsink (see the photo). CFE stops at
   `*** Press any key to stop auto run ***`.
