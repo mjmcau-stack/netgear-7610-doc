@@ -102,7 +102,8 @@ It isn't a file system. Each of the 8 erase blocks holds one copy:
   still hold it.
 
 Tested with a copy cut off after its header and with resets during
-continuous saving. A real power cut isn't tested.
+continuous saving. A real power cut isn't tested. Writing a new image to
+`image_update` leaves the settings as they were.
 
 The 5 GHz access point's name, channel and key are kept there, and `/init`
 starts it at boot. The key is the 256-bit one from `wpa_passphrase`

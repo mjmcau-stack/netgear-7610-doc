@@ -179,7 +179,7 @@ the board.
 |---|---|---|---|
 | `nvram` | `0x0000000` | 128 KB | CFE ROM, NVRAM settings at `0x10000` (board id, MACs, boot settings) |
 | `image` | `0x0020000` | `0x3d60000` | stock firmware: JFFS2 with `cferam.002` + `vmlinux.lz` + rootfs |
-| `image_update` | `0x3d80000` | `0x3960000` | second image slot (stock backup; now our Linux, `cferam.003`) |
+| `image_update` | `0x3d80000` | `0x3960000` | second image slot (stock backup; now our Linux, `cferam.003`, with our [settings](linux.md#saved-settings) in the last 1 MB) |
 | `unused` | `0x76e0000` | 128 KB | |
 | `misc1` | `0x7700000` | 4 MB | Netgear data |
 | `data` | `0x7b00000` | 4 MB | Netgear data (JFFS2) |
