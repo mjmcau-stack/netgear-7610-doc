@@ -60,7 +60,8 @@ Ethernet, PCIe and Wi-Fi, USB, voice.
 Besides the nodes in each part's file:
 - `/memory` at 0, `0x10000000`. Reserved regions (`no-map`): see the
   [README](README.md#memory).
-- `gpio-leds`: power, GPIO 63 (`gpio1` line 31), active low, on.
+- Front LEDs: `gpio-leds` for the logo (GPIO 63 and 34, active high) and
+  the LED controller for the rest, see [bcm63138.md](bcm63138.md#leds).
 - `gpio-keys-polled`, 100 ms: reset GPIO 32, Wi-Fi 26, DECT 35, active low.
 - `gpio0` and `gpio1` enabled. Naming lines 3, 4 and 6 of `gpio0`
   (`gpio-line-names`) lets user space find the voice lines.

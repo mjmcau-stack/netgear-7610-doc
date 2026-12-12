@@ -83,7 +83,7 @@ Three things can break the unit or hang it, so read these first:
                     └──── SPI CS2 ───┤ HS-SPI                      │
  LINE jack ─ relay ─ Si3050 ─ CS1 ───┤                             │
  DECT ─ (unknown) ───────────────────┤                             │
- LEDs ─ serial shift register ───────┤ GPIO 0-2 (LED controller)   │
+ LEDs ─ serial shift register ───────┤ GPIO 0-2 and 8-13           │
  buttons: reset, Wi-Fi, DECT ────────┤ GPIO 32, 26, 35             │
                      └─────────────────────────────────────────────┘
 ```
@@ -146,16 +146,18 @@ Three things can break the unit or hang it, so read these first:
 
 | GPIO | Use | Polarity | Pin function |
 |---|---|---|---|
-| 0–2 | LED serial shift register (clock, data, latch) | – | LED controller, not driven yet |
+| 0–2 | LED serial shift registers (data, clock, latch) | – | alt1 |
 | 3 | voice relay: phone port 1 from LINE jack to SLIC | active high | alt5 (GPIO) |
 | 4 | Si32261 SLIC reset | active low | alt5 |
 | 6 | Si3050 DAA reset | active low | alt5 |
+| 8–13 | Internet and DECT LEDs ([bcm63138.md](bcm63138.md#leds)) | active low | alt4 (LED controller) |
 | 25 | HS-SPI chip select 2 (SLIC) | – | alt1 |
 | 26 | Wi-Fi button | active low | GPIO |
 | 32 | reset button | active low | GPIO |
+| 34 | Telstra logo LED, adds red | active high | alt5 |
 | 35 | DECT button | active low | GPIO |
 | 56–59 | PCM: PCLK, FSYNC, SDIN, SDOUT | – | alt1 |
-| 63 | power LED (green) | active low | GPIO |
+| 63 | Telstra logo (power) LED, blue | active high | alt5 |
 | 123–127 | HS-SPI CLK, MOSI, MISO, SS0, SS1 (DAA on SS1) | – | alt0 |
 | 133 | USB port 1 power enable | active high | USB function |
 | 134, 135 | USB port 2 fault, power enable | – | never muxed by stock; see [bcm63138-usb.md](bcm63138-usb.md) |
@@ -209,7 +211,7 @@ captured.
   ELF loads at `0x04000000`. Details in [cfe.md](cfe.md).
 - **Mainline Linux 7.3.6** boots with `console=ttyS0,115200
   earlycon=bcm63xx_uart,0xfffe8600`, both A9 cores (`bcm63xx_smp.c`),
-  NAND, GPIO, buttons, power LED and the hardware RNG all with mainline
+  NAND, GPIO, buttons, front LEDs and the hardware RNG all with mainline
   drivers and `arch/arm/boot/dts/broadcom/bcm63138.dtsi`. The A9s have
   no FPU (`Features: half fastmult edsp tls`), so user space is
   soft-float (`armel`).
