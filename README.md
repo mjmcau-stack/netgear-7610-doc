@@ -7,6 +7,14 @@ while bringing up mainline Linux on it. Every fact here was either
 measured on this board or read from public source code, and each file
 says which.
 
+![The V7610 with its top cover off and a USB-serial adapter on the console header](netgear-7610-board-with-serial-adapter.jpg)
+
+The V7610 with its top cover off. The serial console header is J2, the small
+4-pin header left of the large heatsink; three wires (yellow, orange,
+red) run from it to a USB-serial adapter on the left. The rear panel is
+along the bottom edge: phone and DSL jacks, USB, the four yellow LAN
+ports, the red WAN port and power. The Wi-Fi antennas are along the top.
+
 This repository has no source code. The code that goes with these notes
 is in the `linux-v7610/` tree of the bring-up repository next to it
 (`../linux-v7610`, paths below are relative to it). Each file says which
