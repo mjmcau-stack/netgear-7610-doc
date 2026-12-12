@@ -31,7 +31,7 @@ part of that tree implements it.
 | ↳ APM PCM/TDM block | voice audio to the SLIC | [bcm63138-apm-pcm.md](bcm63138-apm-pcm.md) | working (own ALSA driver) |
 | ↳ VDSL2/ADSL2+ PHY | DSL | [bcm63138.md](bcm63138.md#dsl) | not started |
 | Broadcom BCM43602 | 2.4 GHz Wi-Fi, 3×3 802.11ac (PCIe port 1) | [bcm43602.md](bcm43602.md) | brcmfmac works; own firmware + mac80211 driver works |
-| Broadcom BCM4366 rev 3 (B1) | 5 GHz Wi-Fi, 4×4 802.11ac (PCIe port 0) | [bcm4366.md](bcm4366.md) | calibrated; transmits on 5 GHz, receive not verified |
+| Broadcom BCM4366 rev 3 (B1) | 5 GHz Wi-Fi, 4×4 802.11ac (PCIe port 0) | [bcm4366.md](bcm4366.md) | calibrated; transmits and receives on 5 GHz (channels 36–140) |
 | Silicon Labs Si32260/Si32261 | 2 × FXS ProSLIC (phone ports) | [si32260.md](si32260.md) | working (ring, dial tone, DTMF, SIP calls) |
 | Silicon Labs Si3050 | FXO DAA (LINE jack) | [si3050.md](si3050.md) | reset released only |
 | Broadcom BCM6303 | DSL line driver | [bcm6303.md](bcm6303.md) | not started |
