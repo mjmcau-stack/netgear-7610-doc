@@ -158,8 +158,22 @@ The layout is the stock kernel's MTD table. How CFE picks an image is in
 
 ## Console and boot
 
-- **Serial:** 3.3 V UART at 115200 8N1 on the board header. CFE stops at
+- **Serial:** 3.3 V UART at 115200 8N1 on header **J2**, the 4-pin
+  header just left of the large heatsink (see the photo). CFE stops at
   `*** Press any key to stop auto run ***`.
+
+  | J2 pin | Signal | Connect to the adapter's |
+  |---|---|---|
+  | 1 (marked "1" on the silkscreen, the end towards the antennas) | GND | GND |
+  | 2 | TX (board → adapter) | RXD |
+  | 3 | RX (adapter → board) | TXD |
+  | 4 (the end towards the rear panel) | not used | – |
+
+  Worked out on 2026-12-12 from the photo of the working setup: the
+  CP2102 adapter's GND, RXD and TXD go by the yellow, orange and red
+  wires to J2 pins 1, 2 and 3, and the console works both ways with that
+  wiring. Pin 4 hasn't been measured; leave it unconnected (it may be a
+  supply rail). Don't connect the adapter's 5 V or 3V3 pins.
 - **Network boot:** at `CFE>`, `r HOST:FILE` runs an ELF over TFTP; the
   ELF loads at `0x04000000`. Details in [cfe.md](cfe.md).
 - **Mainline Linux 7.3.6** boots with `console=ttyS0,115200
