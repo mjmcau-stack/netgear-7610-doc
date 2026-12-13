@@ -111,6 +111,37 @@ starts it at boot. The key is the 256-bit one from `wpa_passphrase`
 can read the flash can join the network. `wpa_passphrase` (2.11) won't take
 the passphrase from a pipe, only from a terminal or as an argument.
 
+## SSH
+
+Dropbear 2026.95 from [its release page](https://matt.ucc.asn.au/dropbear/releases/)
+(SHA-256 and signature checked), cross-built static and soft-float:
+`--enable-static`, without zlib, PAM, syslog, utmp, wtmp and lastlog;
+programs `dropbear`, `dropbearkey` and `scp`.
+
+- **Key login only, at build time.** In `localoptions.h`:
+  `DROPBEAR_SVR_PASSWORD_AUTH 0`. We also turn off PAM, agent, TCP,
+  stream-local and X11 forwarding, inetd mode, the message of the day and
+  SFTP. Newer `scp` clients use SFTP, so they need `scp -O`.
+- **An initramfs needs these** or logins fail: `/etc/passwd` with root
+  (password `*`, home `/root`, shell `/bin/sh`), `/etc/group`,
+  `/etc/shells` listing `/bin/sh`, devpts mounted, and `/` not writable by
+  others (the kernel's root tmpfs starts with mode 1777: `chmod 755 /`).
+- **LAN only:** `-l br0` (bind to the interface) and `-p 192.168.77.1:22`.
+  The address alone isn't enough: Linux also accepts connections to it
+  that arrive on other interfaces.
+- **Keys in the [settings](#saved-settings):** `ssh/authorized_keys` and an
+  Ed25519 host key, made on the board when the first key is added. Files
+  mode 600, directory 700; server options `-D DIR -r HOSTKEY`.
+- **No allowed key, no server.** We accept only lines of the form type,
+  key, name (no options), and refuse RSA keys below 2048 bits.
+- **Removing a key** erases the older settings copies and ends all open
+  sessions. A script that does this inside an SSH session must ignore
+  SIGHUP and SIGPIPE, or it dies before it restarts the server.
+
+Tested: allowed key in; another key, another user and no key refused
+(`publickey` is the only method offered); a connection from another
+interface times out; host key and allowed keys survive a restart.
+
 ## User space we use
 
 busybox (Debian's static armel build), `iw` 6.9, hostapd and
@@ -129,5 +160,12 @@ address, and starts a shell. Firmware files go in
 - Then write only the `image_update` partition
   ([mx30lf1g18ac.md](mx30lf1g18ac.md#writing)). The stock firmware in
   `image` stays and can be picked as "previous" in CFE.
+- **A rare freeze (seen once, 2026-12-13, cause unknown):** one boot of 64
+  stopped for good at `smp: Bringing up secondary CPUs ...`, with no
+  "failed to come online", so CPU 0 itself was stuck. Only a power cycle
+  helped. Mainline's `bcm63xx_pmb.c` polls the power status bits there with
+  interrupts off and no limit; we now give up after 100000 polls and print
+  the missing bit. 42 boots with that all came up and no limit was hit,
+  which doesn't prove that the loops were the cause.
 - Expect about 3 s of silence after "Starting program" while the kernel
   unpacks itself.
