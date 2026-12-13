@@ -64,7 +64,7 @@ Three things can break the unit or hang it, so read these first:
 | Silicon Labs Si32260/Si32261 | 2 × FXS ProSLIC (phone ports) | [si32260.md](si32260.md) | working (ring, dial tone, DTMF, SIP calls) |
 | Silicon Labs Si3050 | FXO DAA (LINE jack) | [si3050.md](si3050.md) | reset released only |
 | Broadcom BCM6303 | DSL line driver | [bcm6303.md](bcm6303.md) | not started |
-| DECT base | DECT handsets | [dect.md](dect.md) | not identified |
+| DSP Group DCX81 | DECT base for handsets | [dect.md](dect.md) | answers on its UART; not driven yet |
 | Macronix MX30LF1G18AC | 128 MB SLC NAND | [mx30lf1g18ac.md](mx30lf1g18ac.md) | read and `image_update` write work |
 | DDR3 | 256 MB DDR3-1600 CL11 | [below](#memory) | set up by CFE |
 | Linux | kernel, device tree, user space | [linux.md](linux.md) | 7.3.6 boots from flash |
@@ -89,7 +89,7 @@ Three things can break the unit or hang it, so read these first:
  phone 1, phone 2 ─ Si32261 ─ PCM ───┤ APM PCM block + IUDMA       │
                     └──── SPI CS2 ───┤ HS-SPI                      │
  LINE jack ─ relay ─ Si3050 ─ CS1 ───┤                             │
- DECT ─ (unknown) ───────────────────┤                             │
+ DECT ─ DCX81 ─ GPIO 23, 27, 28 ─────┤ UART 2                      │
  LEDs ─ serial shift register ───────┤ GPIO 0-2 and 8-13           │
  buttons: reset, Wi-Fi, DECT ────────┤ GPIO 32, 26, 35             │
                      └─────────────────────────────────────────────┘
@@ -158,8 +158,10 @@ Three things can break the unit or hang it, so read these first:
 | 4 | Si32261 SLIC reset | active low | alt5 |
 | 6 | Si3050 DAA reset | active low | alt5 |
 | 8–13 | Internet and DECT LEDs ([bcm63138.md](bcm63138.md#leds)) | active low | alt4 (LED controller) |
+| 23 | DECT chip reset | active low | alt5 |
 | 25 | HS-SPI chip select 2 (SLIC) | – | alt1 |
 | 26 | Wi-Fi button | active low | GPIO |
+| 27, 28 | UART 2 to the DECT chip: RX, TX | – | alt3 |
 | 32 | reset button | active low | GPIO |
 | 34 | Telstra logo LED, adds red | active high | alt5 |
 | 35 | DECT button | active low | GPIO |
