@@ -1,7 +1,8 @@
 # DECT base: DSP Group DCX81
 
 **Status:** identified; it answers version queries on its UART
-(2026-12-13). Base not started yet, no handset tried.
+(2026-12-13) and reports that its base has started. Whether the radio
+transmits isn't checked; no handset tried.
 
 A separate DECT/CAT-iq chip from DSP Group (now Synaptics) with its own
 firmware, not the DECT core inside the BCM63138. Public: Synaptics'
@@ -42,7 +43,8 @@ and its
 [dvf99.c](https://github.com/armSeb/maxwell10_work/blob/main/tools/dvf99/dvf99.c).
 It has the message format, event and element numbers, start-up, calls and
 handset registration. What it says about framing, `TARGET_UP`, `HELLO`,
-`FW_VERSION_GET` and the result element holds for our chip. The rest is
+`FW_VERSION_GET`, `SYS_START`, `PARAM_GET` and the result element holds
+for our chip. The rest is
 untested here.
 
 A message is `da da da da`, then little-endian 16-bit words: length (8 +
@@ -57,6 +59,30 @@ the Gigaset's chip, ours needs no boot command:
 | from chip | `TARGET_UP`, 125 (`0x7d`) | none |
 | to chip | `HELLO`, `0xff01` | none |
 | from chip | `HELLO_RPLY`, `0xff02` | `66 03 08 00 00`: DECT stack 3.66, build 8 |
+| to chip | `SYS_START`, 25 | none |
+| from chip | `SYS_START_RES`, 26 | element 22 = 0: good |
+
+Nothing more came in 20 s: no second `TARGET_UP`, and **no request for
+EEPROM data** as on the Gigaset. So this chip keeps its own.
+
+**Parameters, measured after `SYS_START`.** `PARAM_GET` (event 13, reply
+14) with element 16: number (8 bits), type (8 bits, 0), data length (16
+bits, 0 in the request), data.
+
+| Number | Reply | Meaning (names inferred) |
+|---|---|---|
+| 1 | 5 bytes, set, unique to the unit | RFPI, the base's identity |
+| 3 | 1 byte, `0x1f` on ours | RVREF, calibration |
+| 4 | 1 byte, `0x2f` on ours | RXTUN, calibration (crystal) |
+| 9 | 1 byte, 0 | test mode |
+| 2, 7, 8, 10, 11, 12 | result 1 | – |
+
+The names come from the order of the RFPI, RVBG, RVREF and RXTUN commands
+in Netgear's `cms_msg.h` and from memory of the CMBS software. **Never set
+1, 3 or 4:** the values are per unit, and we know of no backup.
+
+**Stopping the base:** pulse the reset line. Restarting the SoC doesn't
+reset this chip.
 
 **Versions, measured.** `FW_VERSION_GET` is event 23, its reply 24. It
 needs element 20 (found by trying; not in that project): module (8 bits)
@@ -80,13 +106,6 @@ The reply has element 20 filled in and element 22, result: 0 is good.
   uses 0. Don't do that here: if the bus is shared, as we think, the DECT
   chip would drive the clock against the SoC. An empty `HELLO` sets
   nothing.
-- `SYS_START` (event 25) starts the base, so probably its radio. Not sent
-  yet.
-- **The EEPROM** holds the radio calibration, the base's identity (RFPI)
-  and the registrations. On the Gigaset the host keeps it, and the chip
-  asks for it after `SYS_START` (`PARAM_AREA_GET`, event 76). If ours asks
-  too, stop and answer nothing made up: find out first where the V7610's
-  data is.
 - Don't try unknown event numbers.
 
 ## Stock software
@@ -104,8 +123,7 @@ we haven't downloaded it).
 
 ## Next
 
-1. `HELLO`, then `SYS_START`, and see whether the chip asks for EEPROM data.
-2. Open registration (event 9, see `dvf99.c`) and register a handset.
-3. Find out how its voice reaches the PCM bus: time slots, with the SoC as
+1. Open registration (event 9, see `dvf99.c`) and register a handset.
+2. Find out how its voice reaches the PCM bus: time slots, with the SoC as
    clock master.
-4. Read the chip's marking.
+3. Read the chip's marking.
