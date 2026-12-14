@@ -142,6 +142,29 @@ Tested: allowed key in; another key, another user and no key refused
 (`publickey` is the only method offered); a connection from another
 interface times out; host key and allowed keys survive a restart.
 
+## Phones at boot
+
+`/init` runs `voice boot` in the background after the saved settings, SSH
+and Wi-Fi: reset the SLIC (`slic init`), then start our voice program
+(`proslic sip`, see [si32260.md](si32260.md) and
+[dect.md](dect.md#as-a-phone-line)) with its own session and its log in
+`/tmp/voice.log`. Lines 1 and 2 are the phone ports, 3 the DECT handset;
+`**n` calls line n. `voice down`/`up`/`restart`/`status` stop, start and
+report; stopping it puts the ports in OPEN (the DECT base stays up, so a
+handset shows the base but its calls go unanswered).
+
+SIP accounts: a directory is built in `/run/voice` at each start, with
+baresip's `config` from the image and `accounts` from
+`/run/settings/voice/accounts` if it was saved (`voice accounts`, then
+`settings save`; not encrypted), else the built-in lines 1-3 at
+192.168.77.1 with no registration.
+
+Tested on a RAM boot: running about 8 s after the kernel starts, the DECT
+base and three lines up; a restart brings them back; calls between the
+handset and a phone ring and cancel. Talking was tested before boot start
+was added, with the same program. Flashed (kernel #107) and booted from
+flash: the phones come up the same way.
+
 ## User space we use
 
 busybox (Debian's static armel build), `iw` 6.9, hostapd and
