@@ -3,8 +3,8 @@
 **Status:** working for calls from a handset (2026-12-14): a GAP handset
 registers, calls the base, and voice goes both ways over the PCM bus,
 clean, with the SoC as clock master. Keypad digits arrive; the base can
-ring a handset, and the handset answered with audio. Connecting the audio
-to anything else isn't done yet.
+ring a handset, and the handset answered with audio. As line 3 of our
+voice program it calls and is called by the phone ports, and through SIP.
 
 A separate DECT/CAT-iq chip from DSP Group (now Synaptics) with its own
 firmware, not the DECT core inside the BCM63138. Public: Synaptics'
@@ -249,6 +249,28 @@ commands ("ring H number", "hangup") from a named pipe while it runs. Registrati
 `SYS_START`, then wait for event 7 or 11. Play and record with the sound
 card's channel 2 (4-channel mode) while the call is up.
 
+## As a phone line
+
+Our voice program (the SLIC's, see [si32260.md](si32260.md)) runs the base
+in its own thread, which alone uses the UART, and treats handset 1 as
+line 3:
+
+| Handset | Line 3 |
+|---|---|
+| green key: event 46, then our progress; event 54, then our answer and channel start | off-hook: dial tone on sound card channel 3 (PCM slot 0) |
+| keys, event 51 | digits (no DTMF detector on this line) |
+| red key, event 49 | on-hook |
+| — | ringing requested: event 46 to the handset, with the caller's SIP user part (or "line2") as element 2; once per request |
+| answers, event 48 | off-hook; channel start |
+| — | ringing request ends before the answer: event 49 (cancel) |
+
+A second call from a handset while one is up is refused with event 49.
+If the base doesn't start (no `TARGET_UP`), the program carries on with
+lines 1 and 2 and a 2-channel sound card. Tested: handset → `**2` → the
+phone on line 2 rang and both directions were heard; the phone → `**3` →
+the handset rang showing "line2", answered, both directions; hanging up
+from either end.
+
 **Don't** try unknown event numbers.
 
 ## Stock software
@@ -266,8 +288,8 @@ we haven't downloaded it).
 
 ## Next
 
-1. Connect the DECT audio to the phone lines or SIP (dial tone, digits as
-   the number to call).
+1. Start the voice program at boot; a SIP call to or from line 3 with a
+   real SIP phone (only local calls tested).
 2. A second handset on slot 1 (mask `0xc`); wideband (codec 5, two slots).
 3. Learn to list and delete registered handsets.
 4. Read the chip's marking.
