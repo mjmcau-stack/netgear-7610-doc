@@ -2,8 +2,9 @@
 
 **Status:** working for calls from a handset (2026-12-14): a GAP handset
 registers, calls the base, and voice goes both ways over the PCM bus,
-clean, with the SoC as clock master. Dialled digits, calls to the handset
-and connecting the audio to anything else aren't done yet.
+clean, with the SoC as clock master. Keypad digits arrive; the base can
+ring a handset, and the handset answered with audio. Connecting the audio
+to anything else isn't done yet.
 
 A separate DECT/CAT-iq chip from DSP Group (now Synaptics) with its own
 firmware, not the DECT core inside the BCM63138. Public: Synaptics'
@@ -175,6 +176,51 @@ bits, 0 = PCM), 12 media descriptor (codec, count, then that many codecs;
 | to chip | `CALL_RELEASECOMPLETE`, 50 | element 1 |
 | from chip | `CHANNEL_STOP_RES`, 66 | element 22 = 0 |
 
+The chip's `CALL_ESTABLISH` also carries element 2, the caller:
+`0b 00 01 31` = type `0x0b` (a handset), presentation 0, length 1, then
+the handset number in ASCII ("1"); and element 12 = `06 04 06 02 01 07`
+(preferred codec 6, then 4 codecs it offers).
+
+**Keypad digits, measured.** Each key pressed during a call comes as
+`CALL_INBANDINFO`, event 51: element 1 = call instance, element 6 = `02`,
+length (1), then the key in ASCII. Digits typed before the green key
+come the same way, one message each, right after the channel starts; the
+`CALL_ESTABLISH` doesn't carry them. Two tests: "123" typed first, and
+"456" typed during the call.
+
+**Calling a handset (ring), measured.** The host picks the call
+instance (we used `0x100`; the chip numbers its own calls from 1):
+
+| Direction | Event | Parameters |
+|---|---|---|
+| to chip | `CALL_ESTABLISH`, 46 | element 1 = instance; element 2 (caller) = `00 00`, length, ASCII digits (we sent "123"); element 4 (called) = `0b 00 01 31` (handset 1, as the chip writes it); element 12 = `06 01 06` |
+| from chip | `CALL_PROGRESS`, 47 | element 5 = 1 |
+| from chip | `CALL_STATE`, 45 | element 9 = `00 02 01 00 00 00`, then `00 02 01 01 00 00` |
+| from chip | `CALL_PROGRESS`, 47 | element 5 = 3 (ringing), element 4 = `0b 00 01 31` |
+| | | *the handset rings and shows the caller* |
+| from chip | `CALL_ANSWER`, 48 | element 1; element 4; element 12 = `06 01 06`; element 10 = channel 0, mask 0, type 0 |
+| from chip | `CALL_STATE`, 45 | element 9 = `00 02 05 01 00 00` |
+
+The answer carries the media channel; no `CALL_MEDIA_UPDATE` follows.
+Send `CHANNEL_START` then, as for a call from the handset (mask `0x3`):
+result 0, and the handset plays slot 0 (tested: the test tone heard;
+hanging up on the handset then gives event 49 as before). On a first try
+we sent nothing after the answer, and the handset still played the tone,
+so the chip seems to connect the channel by itself too.
+
+While ringing, `CALL_STATE` repeats the two values above every 12 s.
+
+**Ending a call from the host, measured:** send `CALL_RELEASE` (49) with
+element 1 and element 8 = 5 bytes of 0 (normal). The chip answers with
+`CALL_STATE` (element 9 = `00 02 00 00 00 00`) and
+`CALL_RELEASECOMPLETE` (50); after a channel start, send `CHANNEL_STOP`
+first.
+
+Element 5 values seen: 1 (from the chip, after our `CALL_ESTABLISH`),
+2 (we send: proceeding), 3 (ringing). Element 9, call state, byte 1 is 3
+for a call from the handset and 2 for one to it; byte 2 is 3 or 5 while
+connected, 1 while setting up or ringing, 0 at the end.
+
 The channel-start mask counts **bytes** of the frame from bit 0, so
 `0x3` = bytes 0-1 = 16-bit slot 0. Answering before the media update
 wasn't tried; the order above is the Gigaset project's.
@@ -195,9 +241,11 @@ device tree names GPIO 23 `dect-reset`); wait for `TARGET_UP`; send the
 for its result. Then read messages, resynchronising on `da da da da` and
 checking the length (8 to 1032), and answer calls as in the table: keep
 the call instance from event 46, answer on event 54 and start the
-channel there, and on event 49 stop the channel and send event 50. When
-the host ends a call itself, send event 49 with element 1 and element 8
-instead of event 50 (not tested yet). Registration: event 9 after
+channel there, and on event 49 stop the channel and send event 50. To
+end a call, send event 49 with element 1 and element 8 (5 bytes of 0) and
+wait for event 50. To ring a handset, send event 46 as in its table, and
+start the channel on event 48. Print keys from event 51. Our program takes
+commands ("ring H number", "hangup") from a named pipe while it runs. Registration: event 9 after
 `SYS_START`, then wait for event 7 or 11. Play and record with the sound
 card's channel 2 (4-channel mode) while the call is up.
 
@@ -218,8 +266,8 @@ we haven't downloaded it).
 
 ## Next
 
-1. Dialled digits, and calls to a handset (ringing); then connect the
-   DECT audio to the phone lines or SIP.
+1. Connect the DECT audio to the phone lines or SIP (dial tone, digits as
+   the number to call).
 2. A second handset on slot 1 (mask `0xc`); wideband (codec 5, two slots).
 3. Learn to list and delete registered handsets.
 4. Read the chip's marking.
