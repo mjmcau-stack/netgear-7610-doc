@@ -43,8 +43,8 @@ and its
 [dvf99.c](https://github.com/armSeb/maxwell10_work/blob/main/tools/dvf99/dvf99.c).
 It has the message format, event and element numbers, start-up, calls and
 handset registration. What it says about framing, `TARGET_UP`, `HELLO`,
-`FW_VERSION_GET`, `SYS_START`, `PARAM_GET` and the result element holds
-for our chip. The rest is
+`FW_VERSION_GET`, `SYS_START`, `PARAM_GET` `CORD_OPENREG`, `HS_REGISTERED`, `HS_IN_RANGE` and the result element
+holds for our chip. The rest is
 untested here.
 
 A message is `da da da da`, then little-endian 16-bit words: length (8 +
@@ -80,6 +80,37 @@ bits, 0 in the request), data.
 The names come from the order of the RFPI, RVBG, RVREF and RXTUN commands
 in Netgear's `cms_msg.h` and from memory of the CMBS software. **Never set
 1, 3 or 4:** the values are per unit, and we know of no backup.
+
+**Registering a handset, measured.** A Telstra 8950 handset (sold
+paired with its own base) registered to ours:
+
+| Direction | Event | Parameters |
+|---|---|---|
+| to chip | `CORD_OPENREG`, 9 | element 24 = 32-bit seconds; we sent 600 |
+| from chip | 10 | element 22 = 0: registration open |
+| from chip | 273 (`0x111`) | element 49 = 1, element 100 = 23 bytes (not known) |
+| from chip | 146 (`0x92`) | element 63 = 10 bytes (not known) |
+| from chip | 276 (`0x114`) | element 49 = 1 |
+| from chip | 11 | element 75 = 1: registration closed, a handset registered |
+| from chip | 273 | as above |
+| from chip | `HS_IN_RANGE`, 8 | element 24 = 32 bits, 1 |
+| from chip | `HS_REGISTERED`, 7 | element 15 = 14 bytes, first byte 1 (handset number), then the handset's identity; element 22 = 0 |
+
+- **The window ends early.** Two tries with 600 s each closed with
+  event 11, element 75 = 0, after at most about 5½ minutes, with no handset
+  attempt. Keep the handset ready before opening, and reopen if needed.
+  Event 9 can be sent again without restarting the base.
+- **The chip reported nothing about a failed attempt.** A first try that
+  ended in "Registration not possible" on the handset (its own base was
+  still powered) left no trace on the serial line.
+- **The registration is kept by the chip.** After a reset pulse, `HELLO`
+  and `SYS_START`, it sends event 273 and `HS_IN_RANGE` (handset 1) within
+  20 s, without any data from the host.
+- On the handset: power off its own base, then Menu → Registration → OK,
+  choose a free base number, and enter the PIN if asked (we don't know this
+  chip's default; 0000 is common).
+  Holding PAGE on the handset's own base only puts *that* base in
+  registration mode.
 
 **Stopping the base:** pulse the reset line. Restarting the SoC doesn't
 reset this chip.
@@ -123,7 +154,8 @@ we haven't downloaded it).
 
 ## Next
 
-1. Open registration (event 9, see `dvf99.c`) and register a handset.
-2. Find out how its voice reaches the PCM bus: time slots, with the SoC as
-   clock master.
+1. Find out how a handset's voice reaches the PCM bus: time slots, with the
+   SoC as clock master. Then calls (events 46-50, channels 61/65 in
+   `dvf99.c`).
+2. Learn to list and delete registered handsets.
 3. Read the chip's marking.

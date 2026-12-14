@@ -64,7 +64,7 @@ Three things can break the unit or hang it, so read these first:
 | Silicon Labs Si32260/Si32261 | 2 × FXS ProSLIC (phone ports) | [si32260.md](si32260.md) | working (ring, dial tone, DTMF, SIP calls) |
 | Silicon Labs Si3050 | FXO DAA (LINE jack) | [si3050.md](si3050.md) | reset released only |
 | Broadcom BCM6303 | DSL line driver | [bcm6303.md](bcm6303.md) | not started |
-| DSP Group DCX81 | DECT base for handsets | [dect.md](dect.md) | base starts over its UART; no handset tried yet |
+| DSP Group DCX81 | DECT base for handsets | [dect.md](dect.md) | base starts over its UART; a handset registered, no calls yet |
 | Macronix MX30LF1G18AC | 128 MB SLC NAND | [mx30lf1g18ac.md](mx30lf1g18ac.md) | read and `image_update` write work |
 | DDR3 | 256 MB DDR3-1600 CL11 | [below](#memory) | set up by CFE |
 | Linux | kernel, device tree, user space | [linux.md](linux.md) | 7.3.6 boots from flash |
