@@ -2,7 +2,7 @@
 
 **Status:** working. Mainline has no driver for this block; ours is a
 small ALSA driver that does what this file describes. It gives card
-`bcm63138`, one PCM device, playback and capture, 2 channels (left = phone line 1, right = line 2), 8 kHz, S16_LE. It
+`bcm63138`, one PCM device, playback and capture, 2 to 4 channels (0 = phone line 1, 1 = line 2, 2 and 3 = DECT lines 1 and 2), 8 kHz, S16_LE. A stream may open 2 channels and gets the phone lines; open 4 for DECT. It
 carries the audio of the Si32261 SLIC ([si32260.md](si32260.md)): dial
 tone, DTMF, ringback, and SIP calls through baresip.
 
@@ -99,6 +99,13 @@ Notes:
 - The SLIC sends line 1 on timeslot 5 and line 2 on timeslot 6 (stock
   board table); the slot table maps them to PCM channels 0 and 1
   (`brcm,timeslots = <5 6>`).
+- The DECT chip ([dect.md](dect.md)) uses timeslot 0 (and 1 for a second
+  line), mapped to PCM channels 2 and 3 (words 4-5 and 6-7):
+  `brcm,timeslots = <5 6 0 1>`. Slot-table entry i is
+  `0x8 | i` for timeslot `brcm,timeslots[i]`, as above. The number of
+  entries (2 to 4) sets the card's maximum channel count; ALSA channel c
+  is PCM channel c, and a stream opened with fewer channels gets the
+  first ones.
 
 Proven with a capture of all 12 DTMF keys decoded exactly, and
 corr(w2[f], w3[f]) = 0.587 = corr(w3[f], w2[f + 1]).
@@ -118,7 +125,7 @@ pcm: pcm@100000 {			/* under axi@80000000 */
 	power-domains = <&pmb0 BCM_PMB_APM>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&pcm_pins>;
-	brcm,timeslots = <5 6>;
+	brcm,timeslots = <5 6 0 1>;	/* FXS 1, 2; DECT 1, 2 */
 };
 ```
 

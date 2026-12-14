@@ -1,8 +1,9 @@
 # DECT base: DSP Group DCX81
 
-**Status:** identified; it answers version queries on its UART
-(2026-12-13) and reports that its base has started. Whether the radio
-transmits isn't checked; no handset tried.
+**Status:** working for calls from a handset (2026-12-14): a GAP handset
+registers, calls the base, and voice goes both ways over the PCM bus,
+clean, with the SoC as clock master. Dialled digits, calls to the handset
+and connecting the audio to anything else aren't done yet.
 
 A separate DECT/CAT-iq chip from DSP Group (now Synaptics) with its own
 firmware, not the DECT core inside the BCM63138. Public: Synaptics'
@@ -28,7 +29,7 @@ that: the vendor code for an external chip never uses them.
 | Chip to SoC | GPIO 27 (UART 2 SDIN) | pin function 3 |
 | SoC to chip | GPIO 28 (UART 2 SDOUT) | pin function 3; confirmed, it answers what we send |
 | UART 2 | `0xfffe8620`, GIC SPI 33 | `serial1` in `bcm63138.dtsi`, `/dev/ttyS1`; 115200 8N1 |
-| Voice | probably the PCM bus, GPIO 56-59 | **not checked** |
+| Voice | the shared PCM bus, GPIO 56-59 | **measured:** 16-bit timeslot 0; the SLIC uses 5 and 6 |
 | DECT button | GPIO 35 | active low, `BTN_0` |
 | DECT LEDs | 11, 12, 13 | [bcm63138.md](bcm63138.md#leds) |
 
@@ -131,13 +132,76 @@ The reply has element 20 filled in and element 22, result: 0 is good.
 | 6 | `0x000d` | not known |
 | 7-15 | – | result 1 (no such module) |
 
-**Before going further:**
-- **`HELLO` can carry PCM bus settings** (6 bytes). The first says who
-  drives the clock: 0 is the DECT chip, 1 the host. The Gigaset project
-  uses 0. Don't do that here: if the bus is shared, as we think, the DECT
-  chip would drive the clock against the SoC. An empty `HELLO` sets
-  nothing.
-- Don't try unknown event numbers.
+**Voice, measured.** The PCM bus is shared with the Si32261 SLIC
+([si32260.md](si32260.md)), and the SoC drives PCLK (2.048 MHz) and FSYNC
+for both ([bcm63138-apm-pcm.md](bcm63138-apm-pcm.md)). A frame is 32 bytes
+= 16 slots of 16 bits. Netgear's board table
+(`g_iDectStdCfg` in the GPL `boardparms_voice.c`) puts four narrowband
+DECT lines on 16-bit slots 0-3, 16-bit linear, big-endian; we use the
+same.
+
+`HELLO` with 6 bytes of PCM settings, sent after `TARGET_UP`:
+
+| Byte | Value | Meaning |
+|---|---|---|
+| 0 | **1** | who drives the clock: 0 = DECT chip, **1 = host**. Never 0 here: the chip would drive the clock against the SoC |
+| 1 | 3 | speed: 2.048 MHz |
+| 2 | 3 | frame sync type (the Gigaset project's value, "long"); worked first time, other values not tried |
+| 3-4 | `0x000f` | slots the chip may use, little-endian; covers 16-bit slots 0-3 whether the unit is a byte or a 16-bit slot, and keeps the SLIC's 5 and 6 out |
+| 5 | 0 | flow control: none |
+
+The reply is the same `HELLO_RPLY` as with an empty `HELLO`. A registered
+handset reports in range (event 8) within seconds of `SYS_START`.
+
+**A call from the handset** (green key). New elements: 1 call instance
+(32 bits), 5 call progress (8 bits), 8 release reason, 9 call state,
+10 media channel (9 bytes: channel 32 bits, slot mask 32 bits, type 8
+bits, 0 = PCM), 12 media descriptor (codec, count, then that many codecs;
+6 = 16-bit linear 8 kHz).
+
+| Direction | Event | Parameters |
+|---|---|---|
+| from chip | `CALL_ESTABLISH`, 46 | element 1 = call instance (1 for the first call) and others |
+| to chip | `CALL_PROGRESS`, 47 | element 1; element 12 = `06 01 06`; element 5 = 2 (proceeding) |
+| from chip | `CALL_MEDIA_UPDATE`, 54 | element 1; element 10 = channel 0, mask 0, type 0 |
+| to chip | `CALL_ANSWER`, 48 | element 1 |
+| to chip | `CHANNEL_START`, 61 | element 10 = channel 0, mask **`0x00000003`**, type 0 |
+| from chip | `CALL_STATE`, 45 | element 1; element 9 = `00 03 03 01 00 00` |
+| from chip | `CHANNEL_START_RES`, 62 | element 22 = 0 |
+| | | *talking* |
+| from chip | `CALL_STATE`, 45 | element 9 = `00 03 00 00 00 00` (handset hung up) |
+| from chip | `CALL_RELEASE`, 49 | element 1; element 8 = 5 bytes of 0 |
+| to chip | `CHANNEL_STOP`, 65 | element 10 = channel 0, mask 0, type 0 |
+| to chip | `CALL_RELEASECOMPLETE`, 50 | element 1 |
+| from chip | `CHANNEL_STOP_RES`, 66 | element 22 = 0 |
+
+The channel-start mask counts **bytes** of the frame from bit 0, so
+`0x3` = bytes 0-1 = 16-bit slot 0. Answering before the media update
+wasn't tried; the order above is the Gigaset project's.
+
+What the SoC sees on its PCM channel for slot 0 (channel 2 of our sound
+card): the handset microphone, 16-bit big-endian, correctly aligned (no
+bit shift fits better), about 35-40 dB below full scale while talking.
+What it sends on slot 0 is what the handset plays: a 440/880 Hz test tone
+at about −12 dBFS was heard clean. Slot 1 isn't driven by the chip
+during a narrowband call: it reads `0xffff` with stray `0x1fff` words, so
+ignore it. The tone also comes back faintly in the microphone signal
+(the handset's own acoustic echo).
+
+**Host program** (ours, not published; enough to rewrite it): open
+`/dev/ttyS1` raw at 115200 8N1; pulse the reset GPIO low for 100 ms (the
+device tree names GPIO 23 `dect-reset`); wait for `TARGET_UP`; send the
+6-byte `HELLO` above and wait for `HELLO_RPLY`; send `SYS_START` and wait
+for its result. Then read messages, resynchronising on `da da da da` and
+checking the length (8 to 1032), and answer calls as in the table: keep
+the call instance from event 46, answer on event 54 and start the
+channel there, and on event 49 stop the channel and send event 50. When
+the host ends a call itself, send event 49 with element 1 and element 8
+instead of event 50 (not tested yet). Registration: event 9 after
+`SYS_START`, then wait for event 7 or 11. Play and record with the sound
+card's channel 2 (4-channel mode) while the call is up.
+
+**Don't** try unknown event numbers.
 
 ## Stock software
 
@@ -154,8 +218,8 @@ we haven't downloaded it).
 
 ## Next
 
-1. Find out how a handset's voice reaches the PCM bus: time slots, with the
-   SoC as clock master. Then calls (events 46-50, channels 61/65 in
-   `dvf99.c`).
-2. Learn to list and delete registered handsets.
-3. Read the chip's marking.
+1. Dialled digits, and calls to a handset (ringing); then connect the
+   DECT audio to the phone lines or SIP.
+2. A second handset on slot 1 (mask `0xc`); wideband (codec 5, two slots).
+3. Learn to list and delete registered handsets.
+4. Read the chip's marking.
